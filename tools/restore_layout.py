@@ -1,4 +1,4 @@
-"""Restore the two companion directories alongside a fresh AeroMag clone.
+"""Restore the two companion directories alongside a fresh MagneticNav clone.
 
 Uses the Python standard library. Never overwrites an existing engine or scenario.
 """

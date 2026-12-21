@@ -1,4 +1,4 @@
-# AeroMag · 航磁探测
+# MagneticNav · 航磁探测
 
 **航磁仿真实验工作台**　|　**Aeromagnetic survey simulation workbench**
 
@@ -12,8 +12,8 @@ Plan and replay simulated UAV surveys over 3D terrain. Choose **EN** in the tool
 
 ```powershell
 git lfs install
-git clone https://github.com/Zhang-B666/AeroMag.git
-Set-Location AeroMag
+git clone https://github.com/Zhang-B666/MagneticNav.git
+Set-Location MagneticNav
 git lfs pull
 git lfs fsck
 python tools/restore_layout.py
