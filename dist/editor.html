@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>航磁探测 · 主实验台</title>
+<script>
+const query=new URLSearchParams(location.search),run=query.get('run'),exp=query.get('exp')
+location.replace(/^run_[a-f0-9]{12}$/.test(run)?'/review.html?run='+run:
+ /^exp_[a-f0-9]{12}$/.test(exp)?'/?bench=1&exp='+exp:'/?bench=1')
+</script></head><body><a href="/?bench=1">返回主实验台</a></body></html>

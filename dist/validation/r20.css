@@ -1,0 +1,107 @@
+* { box-sizing: border-box }
+:root {
+  color-scheme: dark;
+  --gold: #ffc160;
+  --mint: #5ce3c3;
+  --text: #f2f6f7;
+  --sub: #a7bac4;
+  --line: #2a414e;
+  --panel: #101f28;
+  --grid: #0a171f;
+  font: 14px/1.6 "Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+  color: var(--text);
+  background: #0b171e;
+  font-variant-numeric: tabular-nums;
+}
+body, h1, h2, h3, p, dl, dd { margin: 0 }
+header { border-bottom: 1px solid var(--line) }
+.heading, main { width: min(1250px,95%); margin: auto }
+.heading, .row, .key { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+.heading { padding: 14px 0 }
+.title, nav, .switch, .legend, label, .key span { display: flex; align-items: center; gap: 9px }
+.version, #method, #save { color: var(--mint) }
+.version { font: bold 14px Consolas,monospace; letter-spacing: .1em }
+h1 { font-size: 23px; letter-spacing: .04em }
+h2 { font-size: 19px }
+h3 { font-size: 16px }
+a, button, input, label, summary { cursor: pointer }
+button, a { font: inherit; background: none; border: none; color: inherit; text-decoration: none; border-radius: 6px }
+button, .back { padding: 5px 10px }
+.back, .switch button { border: 1px solid var(--line) }
+button:focus-visible, a:focus-visible, canvas:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px }
+button:hover, .back:hover { background: #203743; color: #fff }
+nav { gap: 4px; margin: 14px 0; flex-wrap: wrap; color: #c4d2d9 }
+nav button { padding: 7px 16px; font-weight: 600; border: 1px solid transparent }
+nav button[aria-pressed=true] { background: #493b25; color: #ffd087; border-color: #86683b }
+nav button:last-child { margin-left: auto }
+.workspace { display: grid; grid-template-columns: minmax(375px,1fr) minmax(475px,1.06fr); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden }
+section { min-width: 0; padding: clamp(14px,1.65vw,24px) }
+.plot { background: #0d1d26; border-right: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; gap: 9px }
+label, .key, .legend, .switch, p, .foot, #probe, #position { color: var(--sub); font-size: 13px }
+input { accent-color: var(--gold); width: 15px; height: 15px; margin: 0 }
+canvas { display: block; min-width: 0; cursor: crosshair; touch-action: manipulation }
+#map { margin: auto; width: min(100%, max(400px,58vh)); aspect-ratio: 1/1 }
+.legend { justify-content: space-between; gap: 24px; margin: 1px 10px }
+.ramp { flex: 1; position: relative; height: 30px; font: 12px Consolas,monospace }
+.ramp div { height: 7px; border-radius: 3px }
+.ramp span { position: absolute; top: 12px }
+.ramp span:nth-child(3) { left: 25% }
+.ramp span:nth-child(4) { left: 50% }
+.ramp span:nth-child(5) { left: 75% }
+.ramp span:last-child { right: 0 }
+.missing::before { content: ''; display: inline-block; width: 13px; height: 13px; background: var(--grid); border: 1px solid #516b78; margin-right: 7px; vertical-align: middle }
+.key { flex-wrap: wrap; margin: 0 10px }
+.key span { gap: 6px }
+#trackKey { color: #dbe7ea }
+#trackKey::before { content: ''; width: 21px; border-bottom: 1px dashed currentColor }
+#trackKey[hidden] { display: none }
+.results { display: flex; flex-direction: column; gap: 10px }
+#method { font-size: 13px; white-space: nowrap }
+.setup { color: #c0ced4 }
+.stats { display: grid; grid-template-columns: repeat(3,1fr); padding: 12px 0; border-block: 1px solid var(--line); gap: 8px }
+dt { color: var(--sub); font-size: 13px }
+dd { font: 600 24px/1.5 Consolas,monospace; color: #eef6f8 }
+dd small { font: 13px "Microsoft YaHei",sans-serif; color: var(--sub); padding-left: .3em }
+#scope { min-height: 40px }
+.section { margin-top: 4px }
+.switch { gap: 4px }
+.switch button { padding: 3px 9px; color: #c0d3dd }
+.switch button[aria-pressed=true] { color: var(--mint); border-color: #34685f; background: #163938 }
+#profile { width: 100%; height: clamp(136px,18vh,180px) }
+.inspection { padding: 12px 15px; background: var(--grid); border-left: 3px solid var(--gold); border-radius: 0 7px 7px 0; min-height: 99px }
+.inspection p { color: #d4e0e4; margin-top: 3px }
+#anomaly { font: 600 21px/1.35 Consolas,"Microsoft YaHei",monospace; color: var(--gold) }
+#probe { text-align: right }
+.foot { margin-top: auto }
+#save { flex-shrink: 0 }
+.note, details { margin: 13px 2px }
+details { padding-bottom: 15px }
+summary { color: #b9d8df; width: fit-content }
+#details { padding: 12px 0; display: grid; gap: 6px; overflow-wrap: anywhere }
+#details b { color: #deecf1 }
+@media(max-width: 940px) {
+  .workspace { grid-template-columns: 1fr }
+  .plot { border: none; border-bottom: 1px solid var(--line) }
+  .heading, main { width: min(655px,96%) }
+  nav button:last-child { margin: 0 }
+  nav button { padding: 6px 9px }
+  #map { width: min(100%,490px) }
+  #scope { min-height: 0 }
+}
+@media(max-width: 520px) {
+  .title { gap: 6px }
+  .title svg { width: 27px }
+  h1 { font-size: 17px }
+  h2 { font-size: 16px }
+  h3 { font-size: 14px }
+  .back, nav button { font-size: 12px; padding: 5px 7px }
+  nav { margin: 8px 0 }
+  dd { font-size: 19px }
+  dd small, dt, #method, #probe, .foot, .key { font-size: 12px }
+  .row { flex-wrap: wrap }
+  .legend, .key { margin-inline: 0 }
+  .switch button { padding: 3px 6px }
+  .stats { gap: 3px }
+  #profile { height: 155px }
+  #anomaly { font-size: 18px }
+}

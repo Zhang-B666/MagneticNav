@@ -1,0 +1,16 @@
+{
+  "origin": [
+    2774970,
+    1156430,
+    2900
+  ],
+  "crs": "EPSG:2056",
+  "source": "FATDOM-DB_2024-0008",
+  "doi": "10.5281/zenodo.18313886",
+  "vertical": "Original Metashape elevation, metres",
+  "resolution_m": 0.1296349999999808,
+  "source_sha256": "8ef74fc49cdac2e8a46f6807a4115991d50f8c821b900185282e66e3ae73ed06",
+  "sha256": "2794380788435dd186ec58e8576610012e0208349bc453953adc6c9bafac1cb1",
+  "surface_sha256": "df2b985578469506231897c5524725ff5a85c17f807af98de1a47ad07a25e428",
+  "grid": 193
+}

@@ -1,0 +1,102 @@
+{
+  "workbench": 10,
+  "control_version": "velocity_v2",
+  "experiment_name": "高山露头 · 机间共享对照",
+  "terrain_asset": "asset_fa7000000008",
+  "vehicle_asset": "asset_000000000002",
+  "backend": "kinematic",
+  "drone": {
+    "tracking_speed_mps": 2,
+    "terrain_tracking_clearance_m": 20,
+    "initial_position_enu_m": [
+      -90,
+      -90,
+      32.215220424107144
+    ]
+  },
+  "ore_bodies": [
+    {
+      "id": "demo_magnet_01",
+      "shape": "ellipsoid",
+      "center_enu_m": [
+        20,
+        -10,
+        -21.01401757010385
+      ],
+      "depth_below_ground_m": 25,
+      "dimensions_m": [
+        36,
+        24,
+        18
+      ],
+      "euler_deg": [
+        0,
+        15,
+        25
+      ],
+      "susceptibility_si": 0.12,
+      "color": "#ef813b"
+    }
+  ],
+  "earth_field": {
+    "intensity_nt": 50000,
+    "inclination_deg": 55,
+    "declination_deg": 2,
+    "gradient_enu_nt_per_km": [
+      8,
+      -6,
+      -15
+    ]
+  },
+  "geology": [
+    {
+      "id": "weathered_cover",
+      "name": "风化覆盖层",
+      "top_depth_m": 0,
+      "bottom_depth_m": 12,
+      "susceptibility_si": 0.00015,
+      "remanent_magnetization_enu_am": [
+        0,
+        0,
+        0
+      ],
+      "color": "#c5ac7d"
+    },
+    {
+      "id": "weak_host_rock",
+      "name": "浅部弱磁围岩",
+      "top_depth_m": 12,
+      "bottom_depth_m": 60,
+      "susceptibility_si": 0.00045,
+      "remanent_magnetization_enu_am": [
+        0,
+        0,
+        0
+      ],
+      "color": "#9b8876"
+    },
+    {
+      "id": "deep_basement",
+      "name": "深部基底岩层",
+      "top_depth_m": 60,
+      "bottom_depth_m": 120,
+      "susceptibility_si": 0.0012,
+      "remanent_magnetization_enu_am": [
+        0,
+        0,
+        0
+      ],
+      "color": "#626b73"
+    }
+  ],
+  "world_revision": "66e5708df927b09edbbeb2b7fd1447dd0162c0df390b6c263958512472b30ba0",
+  "aircraft_count": 2,
+  "survey_lines": 7,
+  "communication": {
+    "enabled": true,
+    "range_m": 500,
+    "delay_ms": 100,
+    "loss_pct": 0,
+    "seed": 42
+  }
+}

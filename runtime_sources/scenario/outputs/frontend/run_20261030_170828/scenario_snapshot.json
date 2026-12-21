@@ -1,0 +1,281 @@
+{
+  "scenario": {
+    "id": "WasatchFoothill_SGP_AIPP_live_demo",
+    "seed": 20260903
+  },
+  "terrain": {
+    "provider": "npz",
+    "path": "导入文件/Wasatch山体_原始米制地形.npz",
+    "max_points_per_axis": 101,
+    "is_real": true,
+    "collision_points_per_axis": 101
+  },
+  "earth_field": {
+    "intensity_nt": 50000.0,
+    "inclination_deg": 55.0,
+    "declination_deg": 2.0,
+    "gradient_enu_nt_per_km": [
+      8.0,
+      -6.0,
+      -15.0
+    ]
+  },
+  "ore_bodies": [
+    {
+      "id": "demo_magnet_01",
+      "shape": "ellipsoid",
+      "center_enu_m": [
+        20.0,
+        -10.0,
+        -21.01401757010385
+      ],
+      "depth_below_ground_m": 25.0,
+      "dimensions_m": [
+        36.0,
+        24.0,
+        18.0
+      ],
+      "euler_deg": [
+        0.0,
+        15.0,
+        25.0
+      ],
+      "susceptibility_si": 0.12,
+      "color": "#ef813b"
+    }
+  ],
+  "field_volume": {
+    "x_range_m": [
+      -126.0,
+      126.0,
+      10.0
+    ],
+    "y_range_m": [
+      -126.0,
+      126.0,
+      10.0
+    ],
+    "z_range_m": [
+      5.256972656249999,
+      131.676025390625,
+      10.0
+    ],
+    "components": [
+      "bx",
+      "by",
+      "bz",
+      "tmi"
+    ],
+    "out_of_bounds": "invalid",
+    "backend": "simpeg",
+    "simpeg_engine": "choclo",
+    "cache": false
+  },
+  "drone": {
+    "backend": "webots",
+    "initial_position_enu_m": [
+      -90.0,
+      -90.0,
+      32.215220424107144
+    ],
+    "initial_rpy_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "physics_hz": 125,
+    "control_hz": 40,
+    "waypoint_tolerance_m": 0.6,
+    "max_steps": 1000000,
+    "takeoff_timeout_s": 240.0,
+    "tracking_speed_mps": 2.0,
+    "path_lookahead_m": 4.0,
+    "terrain_tracking_clearance_m": 20.0,
+    "settle_speed_mps": 0.5,
+    "initial_altitude_mode": "absolute",
+    "launch_pad_height_m": 2.7894918805803526
+  },
+  "magnetometer": {
+    "sensor_id": "survey_mag_0",
+    "sampling_hz": 10.0,
+    "lever_arm_body_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mounting_euler_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "noise_enabled": false
+  },
+  "planner": {
+    "provider": "sgp_aipp",
+    "altitude_m": 32.215220424107144,
+    "speed_mps": 2.0,
+    "x_limits_m": [
+      -119.7,
+      119.7
+    ],
+    "y_lines_m": [
+      -104.0,
+      -69.3333333333,
+      -34.6666666667,
+      0.0,
+      34.6666666667,
+      69.3333333333,
+      104.0
+    ],
+    "y_limits_m": [
+      -119.7,
+      119.7
+    ]
+  },
+  "mapping": {
+    "provider": "sgp",
+    "component": "tmi",
+    "grid_step_m": 8.0,
+    "max_influence_radius_m": 45.0
+  },
+  "visualization": {
+    "ui_hz": 8.0,
+    "map_hz": 0.5,
+    "truth_slice_step_m": 1.0,
+    "truth_component": "tmi",
+    "show_ore_body": true,
+    "terrain_vertical_exaggeration": 1.0,
+    "map_altitude_mode": "highest_terrain_clearance",
+    "map_clearance_m": 40.0,
+    "map_altitude_round_m": 0.5,
+    "ore_display_mode": "xray",
+    "background_launch": true,
+    "geology_section": false
+  },
+  "geology": {
+    "enabled": true,
+    "provider": "layered_file",
+    "source": "导入文件/三层岩层_水平基底.yaml",
+    "grid": {
+      "type": "tree",
+      "base_cell_size_m": [
+        12.0,
+        12.0,
+        8.0
+      ],
+      "layer_refinement_level": -2,
+      "max_active_cells": 200000
+    }
+  },
+  "magnetometers": [
+    {
+      "sensor_id": "survey_0",
+      "sampling_hz": 10.0,
+      "lever_arm_body_m": [
+        0,
+        0,
+        0
+      ],
+      "mounting_euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "noise_enabled": false,
+      "error_enabled": true,
+      "white_noise_std_nt": 0.1,
+      "seed": 31001
+    },
+    {
+      "sensor_id": "survey_1",
+      "sampling_hz": 10.0,
+      "lever_arm_body_m": [
+        0.5,
+        0,
+        0
+      ],
+      "mounting_euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "noise_enabled": false,
+      "error_enabled": true,
+      "white_noise_std_nt": 0.1,
+      "seed": 31002
+    },
+    {
+      "sensor_id": "survey_2",
+      "sampling_hz": 10.0,
+      "lever_arm_body_m": [
+        0,
+        0.5,
+        0
+      ],
+      "mounting_euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "noise_enabled": false,
+      "error_enabled": true,
+      "white_noise_std_nt": 0.1,
+      "seed": 31003
+    },
+    {
+      "sensor_id": "survey_3",
+      "sampling_hz": 10.0,
+      "lever_arm_body_m": [
+        0,
+        0,
+        0.5
+      ],
+      "mounting_euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "noise_enabled": false,
+      "error_enabled": true,
+      "white_noise_std_nt": 0.1,
+      "seed": 31004
+    }
+  ],
+  "sgp": {
+    "repo_path": "../third_party/sgp_gui",
+    "python_path": "../../runtime/python_sgp/python.exe",
+    "worker_path": "../third_party/sgp_gui/integration/guide_map_worker.py",
+    "init_timeout_s": 240.0,
+    "map_timeout_s": 30.0,
+    "replan_grace_s": 10.0,
+    "planning_budget_mode": "fixed",
+    "planning_budget_s": 12.0,
+    "cycle_compute_cap_s": 15.0,
+    "preflight_timeout_s": 120.0,
+    "command_lead_time_s": 0.1,
+    "local_horizon": 8,
+    "route_initializer": "sgp_too_kmeans_tsp",
+    "reference_agl_m": 40.0,
+    "clearance_min_m": 25.0,
+    "clearance_max_m": 80.0,
+    "max_climb_angle_deg": 25.0,
+    "max_vertical_speed_mps": 5.0,
+    "max_segment_length_m": 200.0,
+    "min_turn_radius_m": 0.0,
+    "kernel_lengthscale_xy_m": 24.0,
+    "kernel_lengthscale_z_m": 90.0,
+    "inducing_per_tile": 24,
+    "global_inducing": 48,
+    "max_active_tiles": 4,
+    "freeze_standardizer_after": 12,
+    "initial_calibration_samples": 12,
+    "input_sampling_hz": 2.0,
+    "max_samples_per_update": 64,
+    "outlier_mad_threshold": 1000000.0,
+    "global_objective_resolution": 12,
+    "validation_block_steps": 1,
+    "segment_reference_points": 24,
+    "shadow_update_every": 2,
+    "cruise_speed_mps": 2.0
+  }
+}

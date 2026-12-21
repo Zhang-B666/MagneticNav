@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>航磁探测 · R20 模拟试飞核验</title>
+  <link rel="stylesheet" href="r20.css">
+  <script defer src="r20-data.js"></script>
+  <script defer src="r20.js"></script>
+<link rel="stylesheet" href="/mission/i18n/ui.css">
+<script type="module" src="/mission/i18n/ui.js"></script>
+</head>
+<body>
+  <header>
+    <div class="heading">
+      <div class="title">
+        <svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true">
+          <path d="M1 23 15 3 21 11 24 7 39 28 24 17 18 23 14 17 2 28" stroke="#eaf4f6"/>
+          <path d="m8 28 6-5 5 7 6-7 6 5" stroke="#ffc160"/>
+        </svg>
+        <h1>模拟试飞核验</h1><span class="version">R20</span>
+      </div>
+      <a class="back" href="/?bench=1">← 返回主实验台</a>
+      <am-language></am-language>
+    </div>
+  </header>
+  <main>
+    <nav id="runs" aria-label="4 项地形与 1 次双机对照"></nav>
+    <div class="workspace">
+      <section class="plot">
+        <div class="row">
+          <h2>磁异常观测格</h2>
+          <label><input id="showTrack" type="checkbox" autocomplete="off">叠加机体航迹</label>
+        </div>
+        <canvas id="map" tabindex="0" aria-label="磁异常网格图，可点选或用方向键移动选格"></canvas>
+        <div class="legend">
+          <div class="ramp"><div></div><span>−3</span><span>0</span><span>+3</span><span>+6</span><span>+9 nT</span></div>
+          <span class="missing">无有效读数</span>
+        </div>
+        <div class="key"><span id="trackKey" hidden></span><span id="gridKey"></span></div>
+      </section>
+      <section class="results">
+        <div class="row"><h2 id="site"></h2><span id="method"></span></div>
+        <p class="setup" id="setup"></p>
+        <dl class="stats" id="totals"></dl>
+        <p id="scope"></p>
+        <div class="row section">
+          <h3>东西向磁异常剖面</h3>
+          <div class="switch" id="rows" role="group" aria-label="所选网格行"></div>
+        </div>
+        <canvas id="profile" tabindex="0" aria-label="所选行各格平均磁异常，点击任意柱或使用左右方向键选格"></canvas>
+        <div class="row"><span id="position"></span>
+          <div class="switch">
+            <button type="button" id="prev" aria-label="前一有效格">‹ 前一格</button>
+            <button type="button" id="next" aria-label="后一有效格">后一格 ›</button>
+          </div>
+        </div>
+        <div class="inspection" aria-live="polite">
+          <div class="row"><strong id="anomaly"></strong><span id="probe"></span></div>
+          <p id="reading"></p>
+        </div>
+        <div class="row foot">
+          <span id="safety"></span>
+          <button id="save" type="button">导出有效格 CSV ↓</button>
+        </div>
+      </section>
+    </div>
+    <p class="note">纳特（nT）是磁感应强度单位。逐次用虚拟探头总场扣除同位置背景场，再按格求平均。图中保留空格，不对缺测区插值。结果仅用于仿真核验，尚未经现场磁测标定。</p>
+    <details>
+      <summary>查看地形来源、航迹与核验依据</summary>
+      <div id="details"></div>
+    </details>
+    <noscript>请启用 JavaScript 查看保存在本地的五次模拟试飞记录。</noscript>
+  </main>
+</body>
+</html>

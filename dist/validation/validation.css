@@ -1,0 +1,36 @@
+#world{position:relative;height:clamp(370px,58vh,720px);border:1px solid #33505f;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#284b5b,#0b1b27)}
+#benchCanvas,#terrain{width:100%;height:100%;touch-action:none;background:none;image-rendering:auto;border:none}
+#cam,.worldBar{position:absolute;padding:5px;background:#081b24dc;border:1px solid #436677;border-radius:10px}
+#cam{top:10px;left:12px}#world button{font-size:13px; padding:6px 10px;margin:2px}
+.worldBar{right:12px;bottom:12px;max-width:calc(100% - 30px)}
+.worldBar small{display:block;padding:4px 8px 0;font-size:12px}
+.timeline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}
+.timeline input{flex:1;min-width:140px;accent-color:#5adaca}
+#sample{position:absolute;left:14px;bottom:14px;color:#dcf3ed;background:#0b1b27e8;border:1px solid #4a6572;padding:9px 12px;border-radius:9px;pointer-events:none;font-size:13px;font-variant-numeric:tabular-nums}
+#sample strong{font-size:19px}#sample b{font-size:15px}
+@media(max-width:970px){#sample{bottom:99px;font-size:11px}#sample strong{font-size:15px}}
+#clock{min-width:95px;color:#ffd285}
+#flightTitle{color:#ccf8e8}#back{font-size:13px;text-decoration:none}
+
+*{box-sizing:border-box}body{font:15px/1.65 "Microsoft YaHei",system-ui;color:#dde8ea;background:#0b1720;margin:0 auto;padding:16px 5vw;max-width:1340px}
+header,nav,.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+h1{margin:.15em 0;font-size:clamp(24px,3vw,34px);letter-spacing:1px}small,p{color:#a8bac2}small{font-size:13px}strong,a{color:#61e1c8}button{font:inherit;border:1px solid #315563;background:#11232e;color:#dceef2;border-radius:8px;padding:7px 15px;cursor:pointer}button[aria-pressed=true]{background:#18433e;border-color:#5bcfba;color:#90f1d6}
+article{background:#0f222c;padding:20px 24px;border:1px solid #294451;border-radius:12px;flex:1 1 330px;min-width:0;align-self:stretch}h2{font-size:18px;margin:0}nav{justify-content:flex-start;gap:7px}
+.top{padding:2px 0 12px;border-top:1px solid #2b414d;margin-top:15px}
+figure{margin:12px auto 0;max-width:410px}canvas{background:#071119;width:100%;height:auto;display:block;image-rendering:pixelated;border:1px solid #27414d;cursor:crosshair}#profile{image-rendering:auto;background:#091c26}
+.ramp{height:5px;background:linear-gradient(90deg,#385cbb,#48c8ec,#56dfad,#fbdd72,#f17750);margin:12px 0 2px}
+output{display:block;min-height:51px;color:#d9eeeb;margin-top:8px;font-size:14px}
+#summary{color:#dcefee}p{margin:10px 0}footer{padding:6px 0 30px;font-size:14px}section{padding:18px 0}b{color:#f8c461;font-weight:600}
+
+#world canvas{cursor:grab}
+#world canvas:active{cursor:grabbing}
+#sceneHeader{margin:8px 0 12px}
+#regions #world{height:clamp(435px,67vh,940px)}
+#regions .row{gap:10px}
+#readout{font-size:14px;color:#aec3cd}
+#regions small{line-height:1.5}
+#regions #help{max-width:830px;line-height:1.75}
+#regions #detail{margin-top:12px}
+#regions #world[aria-busy="true"]:after{position:absolute;inset:0;display:grid;place-items:center;content:'正在读取三维网格…';background:#0b1b27f0}
+#regions #world[aria-busy="true"] #cam{visibility:hidden}
+@media(max-width:740px){header{gap:6px}#cam{max-width:calc(100% - 22px)}.worldBar{left:12px}nav button{padding:6px 8px;font-size:13px}#regions #world{height:64vh}}

@@ -1,0 +1,713 @@
+/* AeroMag Workbench · Resource Portal, Algorithm Charts & Custom Bench Studio */
+
+/* =========================================================================
+   1. Resource Library Portal Cards ("点进去之前的头像" — Gallery Studio Cards)
+   ========================================================================= */
+dialog.wide:has(.shelves){
+ width:min(1020px,94vw);padding:24px 26px 28px;
+ background:var(--panel);border:1px solid var(--line-strong);
+}
+.shelves{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:18px;margin-top:18px;
+}
+.shelves button{
+ flex-direction:column;align-items:stretch;overflow:hidden;gap:0;
+ background:var(--surface);border:1px solid var(--line-strong);
+ padding:0;border-radius:12px;text-align:left;
+ box-shadow:0 6px 20px rgba(0,0,0,0.3);
+ transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.shelves button:hover{
+ transform:translateY(-3px);
+ border-color:rgba(59,130,246,0.6);
+ background:var(--raised);
+ box-shadow:0 14px 34px rgba(0,0,0,0.48),0 0 0 1px rgba(59,130,246,0.22);
+}
+.shelfArt{
+ position:relative;
+ height:clamp(158px,18vw,202px);
+ overflow:hidden;
+ background:radial-gradient(ellipse at 50% 42%,#151f2e,#090d14 78%);
+ border-bottom:1px solid var(--line);
+}
+.shelfArt>*,.routeArt{width:100%;height:100%;display:block;pointer-events:none}
+.shelfBadge{
+ position:absolute;top:10px;left:10px;
+ width:auto!important;height:auto!important;
+ font:600 10px/1 var(--mono);letter-spacing:.08em;
+ color:#cbd5e1;background:rgba(9,12,17,0.78);
+ border:1px solid rgba(255,255,255,0.12);
+ backdrop-filter:blur(8px);
+ padding:5px 8px;border-radius:6px;
+}
+.shelfMeta{padding:14px 16px 16px;display:flex;flex-direction:column;gap:5px}
+.shelves strong{
+ display:flex;align-items:center;font-size:15px;font-weight:600;
+ gap:8px;margin:0;color:#f8fafc;
+}
+.shelves strong svg{color:var(--mint);width:17px;height:17px}
+.shelves strong span{
+ margin-left:auto;color:var(--sub);font-weight:400;
+ transition:transform .15s ease,color .15s ease;
+}
+.shelves button:hover strong span{transform:translateX(3px);color:var(--accent-hover)}
+.shelves small{margin:0;color:var(--sub);font-size:12px;line-height:1.45}
+
+/* Algorithm Card Rich Cover Art */
+.codeCover{
+ position:relative;width:100%;height:100%;
+ display:flex;align-items:center;justify-content:center;
+ background:#0b1018;
+}
+.algoCoverArt{width:100%;height:100%;display:block}
+.coverPills{
+ position:absolute;bottom:10px;right:10px;display:flex;gap:5px;
+ width:auto!important;height:auto!important;
+}
+.coverPills span{
+ font:500 10.5px/1 var(--mono);color:#94a3b8;
+ background:rgba(15,20,28,0.86);border:1px solid rgba(255,255,255,0.12);
+ padding:4px 7px;border-radius:5px;
+}
+
+/* =========================================================================
+   2. Fullscreen Resource Workspace (Terrain / Algorithm / Drone)
+   ========================================================================= */
+dialog.wide:has(.assetPage){
+ width:100vw;height:100dvh;max-width:none;max-height:none;
+ border:0;border-radius:0;padding:0;overflow:hidden;background:var(--bg);
+}
+dialog:has(.assetPage)>.row{
+ height:54px;padding:0 18px;border-bottom:1px solid var(--line);background:var(--panel);
+}
+dialog:has(.assetPage) h2{padding-left:112px;font-size:15px;font-weight:600}
+.assetPage{display:flex;flex-direction:column;height:calc(100dvh - 54px)}
+.assetBread{
+ position:absolute;inset:0 64px auto 18px;height:54px;
+ display:flex;align-items:center;gap:6px;pointer-events:none;
+}
+.assetBread button{pointer-events:auto;font-size:12.5px;gap:6px;color:var(--sub);padding:6px 11px}
+.assetBread button:hover{color:#fff}
+.assetBread [aria-pressed=true],#inspectNav .lit{
+ background:var(--accent-soft);color:#93c5fd;
+ box-shadow:inset 0 0 0 1px rgba(59,130,246,0.38);
+}
+#libBack{
+ margin-right:auto;color:var(--sub);border-right:1px solid var(--line);
+ border-radius:0;padding-right:16px;font-size:13.5px;font-weight:500;
+}
+#libBack:hover{color:#fff;background:transparent}
+
+.assetBody{
+ display:grid;
+ grid-template-columns:clamp(220px,19vw,286px) minmax(0,1fr) clamp(340px,28vw,450px);
+ min-height:0;flex:1;
+}
+.assetRail,.assetRight{
+ background:var(--panel);padding:16px;overflow:auto;min-width:0;
+}
+.assetRail{border-right:1px solid var(--line)}
+.assetRight{border-left:1px solid var(--line);padding:14px 18px 26px}
+.assetHeading,.assetFoot,.assetStats{display:flex;align-items:center;gap:10px}
+.assetHeading{font-size:13.5px;font-weight:600;justify-content:space-between;padding:2px 0 12px;color:#f1f5f9}
+.assetHeading span{color:var(--mint);font-size:11.5px;flex-shrink:0;font-weight:500;font-family:var(--mono)}
+#filterAsset{width:100%;height:33px;font-size:12.5px}
+#libList{margin-top:12px;display:grid;gap:6px}
+
+.resourceEntry{position:relative;flex:none}
+.resourceEntry:has(.assetRemove) .assetItem{padding-right:44px}
+.resourceEntry .assetItem>span{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.assetItem{
+ width:100%;padding:10px 11px;text-align:left;justify-content:flex-start;
+ font-size:12.5px;font-weight:500;white-space:normal;overflow-wrap:anywhere;line-height:1.45;
+ border:1px solid var(--line);border-radius:var(--radius);
+ background:var(--surface);color:#e2e8f0;margin:0;
+}
+.assetItem:hover:not(:disabled){border-color:var(--line-strong);background:var(--raised)}
+.assetItem>svg{color:var(--sub);margin-right:2px;flex:none}
+.assetItem small{display:block;color:var(--sub);margin-top:3px;font-size:11px;font-weight:400}
+.assetItem .versionLine{color:#7dd3fc;font-size:10.5px;font-family:var(--mono)}
+.assetItem[aria-pressed=true]{
+ border-color:rgba(59,130,246,0.55);color:#fff;background:var(--accent-soft);
+}
+.assetItem[aria-pressed=true]>svg{color:#60a5fa}
+
+/* Subtle hover-revealed delete button — no screaming bright-red boxes */
+.assetRemove,#assetTrash,.log button.recordRemove,#trashSelected{
+ font-size:11.5px;line-height:1.3;padding:4px 8px;border-radius:6px;
+ border:1px solid transparent;color:var(--sub);background:transparent;
+}
+.assetRemove{
+ position:absolute;right:6px;top:50%;transform:translateY(-50%);
+ opacity:0.45;transition:opacity .15s,color .15s,background .15s;
+}
+.resourceEntry:hover .assetRemove,.assetRemove:focus-visible{opacity:1}
+.assetRemove:hover,.log button.recordRemove:hover,#trashSelected:hover:not(:disabled){
+ color:#fda4af;background:rgba(244,63,94,0.14);border-color:rgba(244,63,94,0.3);
+}
+#assetTrash{
+ color:var(--sub);background:var(--surface);border:1px solid var(--line);
+ margin:0 0 10px;width:100%;justify-content:center;height:30px;
+}
+#assetTrash:hover{color:#fff;border-color:var(--line-strong)}
+#assetTrash[aria-pressed=true],
+.assetRail:has(#assetTrash[aria-pressed=true]) .assetRemove,
+.organize:has([data-folder=trash][aria-pressed=true]) :is(.recordRemove,#trashSelected){
+ color:#6ee7b7;background:rgba(16,185,129,0.14);border-color:rgba(16,185,129,0.35);opacity:1;
+}
+#showVariants{
+ border:1px dashed var(--line-strong);color:var(--sub);font-size:11.5px;
+ padding:7px;border-radius:var(--radius);width:100%;margin-top:4px;
+}
+
+.assetCenter{min-width:0;min-height:0;padding:16px 20px;display:flex;flex-direction:column;background:var(--bg)}
+#libName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15.5px;font-weight:600}
+.inspectBox,.benchScene{
+ position:relative;
+ background:radial-gradient(ellipse at 50% 42%,#151f2d,#090d13 78%);
+ overflow:hidden;
+}
+.inspectBox{flex:1;border-radius:12px;border:1px solid var(--line-strong);min-height:180px}
+.inspectBox.widePreview{position:fixed;inset:12px;z-index:50;box-shadow:0 0 0 24px rgba(4,7,12,0.9)}
+#inspectCanvas,#benchCanvas{width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:grab}
+#inspectNav{
+ position:absolute;display:flex;left:12px;top:12px;right:12px;gap:5px;
+ font-size:12px;flex-wrap:wrap;pointer-events:none;
+}
+#inspectNav button{
+ pointer-events:auto;padding:5px 10px;font-size:12px;
+ background:rgba(15,20,28,0.82);border:1px solid rgba(255,255,255,0.12);
+ color:#cbd5e1;backdrop-filter:blur(10px);
+}
+#inspectNav button:hover{color:#fff;border-color:rgba(255,255,255,0.24)}
+.inspectFooter{
+ position:absolute;left:12px;right:12px;bottom:10px;
+ display:flex;align-items:flex-end;gap:6px 14px;flex-wrap:wrap;
+ pointer-events:none;
+}
+#inspectTip{
+ font-size:11.5px;color:#cbd5e1;background:rgba(9,12,17,0.78);
+ padding:4px 9px;border-radius:6px;border:1px solid rgba(255,255,255,0.08);
+ max-width:93%;
+}
+[data-map-credit]{display:flex;gap:4px 10px;flex-wrap:wrap;pointer-events:auto;font-size:11px;color:var(--sub)}
+[data-map-credit] a{color:inherit;white-space:nowrap}
+[data-map-credit] a:hover{text-decoration:underline;color:#fff}
+.inspectFooter [data-map-credit]{margin-left:auto}
+.inspectBox:has(#inspectCanvas[hidden]) .inspectFooter{display:none}
+.inspectBox.loadingPreview{pointer-events:none}
+.inspectBox.loadingPreview>*{visibility:hidden}
+.inspectBox.loadingPreview::after{content:'正在构建三维场景与碰撞网格…';position:absolute;inset:0;display:grid;place-items:center;color:var(--sub);font-size:13px}
+.inspectBox.loadingPreview.failed::after{content:'场景准备失败，请重新选择测区'}
+.inspectBox.loadingPreview:has(.surveyMap){pointer-events:auto}
+.inspectBox.loadingPreview .surveyMap{visibility:visible}
+
+.assetStats{
+ justify-content:space-between;margin:12px 0 0;
+ background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+ padding:10px 14px;
+}
+.assetStats div{display:grid;gap:3px;flex:1;padding-left:14px;border-left:1px solid var(--line)}
+.assetStats div:first-child{border:0;padding-left:0}
+.assetStats b{font-size:13.5px;font-weight:600;color:#f8fafc;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.assetStats small,.assetPage .data>span,.benchPanel .data>span{color:var(--sub);font-size:11.5px;flex-shrink:0}
+.assetPage .data>b,.benchPanel .data>b{font-weight:500;text-align:right;overflow-wrap:anywhere;min-width:0;font-variant-numeric:tabular-nums}
+
+.assetFoot{
+ flex-shrink:0;padding:11px 18px;background:var(--panel);
+ border-top:1px solid var(--line);
+}
+.assetFoot #libMsg{margin-right:auto;font-size:12.5px;line-height:1.5;color:var(--sub)}
+.assetFoot button{padding:8px 16px;height:36px;font-size:13px}
+#fitBench{color:#fbbf24;border:1px solid rgba(245,158,11,0.35);background:rgba(245,158,11,0.1)}
+.jumpAsset{display:none}
+
+/* =========================================================================
+   3. Algorithm Integration & Trajectory Chart ("彻底去 AI 化科研图表")
+   ========================================================================= */
+#inspectText{
+ position:absolute;inset:0;overflow:auto;padding:20px 22px;
+ background:var(--panel);overflow-wrap:anywhere;
+}
+#inspectText:has(#routeSketch){padding:18px 20px}
+.surveyPlan{
+ display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;
+ margin:0 0 14px;padding:10px 14px;
+ background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+}
+.surveyPlan label{display:flex;align-items:center;gap:10px;color:#e2e8f0;font-size:12.5px;font-weight:500}
+.surveyPlan input{width:76px;height:30px;text-align:center;font-family:var(--mono)}
+.surveyPlan small{font-size:11.5px;color:var(--sub)}
+
+.routeHead{
+ display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-bottom:8px;
+}
+.routeHead strong{font-size:16px;font-weight:600;color:#f8fafc;margin-right:auto}
+.routeHead select{flex:0 1 280px;max-width:100%;height:30px;line-height:28px;font-size:12px}
+.routeHead button{
+ height:30px;padding:0 11px;font-size:12px;
+ background:var(--surface);border:1px solid var(--line-strong);color:#cbd5e1;
+}
+.routeHead button:hover{color:#fff;border-color:var(--accent)}
+#routeIntro{margin:0 0 12px;font-size:12px;line-height:1.55;color:var(--sub)}
+
+.routeKpis{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+ gap:8px;margin-bottom:12px;
+}
+.routeKpis>div{
+ background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+ padding:8px 11px;display:grid;gap:2px;
+}
+.routeKpis small{font-size:11px;color:var(--sub)}
+.routeKpis b{font-size:13.5px;font-weight:600;color:#f8fafc;font-family:var(--mono);font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.diagramFrame{
+ background:#0a0f16;border:1px solid var(--line-strong);border-radius:10px;
+ padding:6px;overflow:hidden;
+}
+.planDiagram{width:100%;height:auto;max-height:46dvh;display:block;cursor:crosshair}
+
+.plotKey{
+ display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;
+ margin:9px 2px;font-size:11.5px;color:var(--sub);
+}
+.plotKey span{display:inline-flex;align-items:center;gap:6px}
+.plotKey i{width:8px;height:8px;border-radius:50%;box-shadow:none}
+.plotKey small{margin-left:auto;color:var(--muted);font-family:var(--mono);font-size:11px}
+
+.pointRead{
+ display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;
+ font:12px var(--mono);font-variant-numeric:tabular-nums;
+ background:var(--surface);border:1px solid var(--line);
+ color:#e2e8f0;border-radius:var(--radius);padding:8px 12px;
+}
+.pointRead output{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pointRead .ptTag{
+ background:var(--accent-soft);color:#93c5fd;padding:2px 7px;border-radius:5px;font-weight:600;
+}
+.pointRead output b{color:#f8fafc;font-weight:600}
+.pointRead input{flex:1;min-width:110px;accent-color:var(--accent);cursor:pointer}
+
+.analysisSource{margin:10px 0 4px;font-size:11.5px;color:var(--muted)}
+.analysisFacts{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0;color:var(--mint);font-size:12.5px}
+.noSketch{
+ border:1px dashed rgba(245,158,11,0.4);padding:16px 14px;
+ color:#fcd34d;background:rgba(245,158,11,0.06);border-radius:var(--radius);
+ text-align:left;line-height:1.65;margin-bottom:12px;font-size:12.5px;
+}
+.assetPage pre{
+ white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;
+ background:var(--input);border:1px solid var(--line);
+ padding:12px;font:12px/1.6 var(--mono);color:#cbd5e1;
+ border-radius:var(--radius);max-height:42dvh;overflow:auto;
+}
+.codeSites{margin:12px 0;max-height:34vh;overflow:auto}
+.codeSites>div{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding:7px 0;color:#cbd5e1;font-size:12.5px}
+.codeSites small{min-width:44px;color:var(--muted);font-family:var(--mono)}
+.codeSites b{min-width:54px;color:var(--mint);font-size:12px}
+.codeSites code{font-size:11.5px;font-family:var(--mono);overflow-wrap:anywhere}
+
+/* Right-side Structured Cards in Resource Library */
+.panelCard{
+ background:var(--surface);border:1px solid var(--line);
+ border-radius:10px;padding:13px 14px;margin-bottom:12px;
+}
+.panelCard h3{margin:0 0 10px!important;font-size:13px!important;font-weight:600;color:#f1f5f9}
+.panelCard .hintLine{display:block;margin-top:8px;font-size:11.5px;line-height:1.55;color:var(--sub)}
+.ghostLink{
+ display:inline-flex;align-items:center;height:34px;padding:0 10px;
+ border-radius:var(--radius);color:var(--mint);font-size:12px;
+ border:1px solid transparent;
+}
+.ghostLink:hover{background:var(--accent-soft);border-color:rgba(59,130,246,0.3);color:#fff}
+
+.assetRight h3{font-size:13.5px;font-weight:600;margin:12px 0 8px;color:#f1f5f9}
+.assetRight .libLine h3{flex-basis:100%}
+.assetRight .libForm{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.assetRight .libLine>*{font-size:12.5px;max-width:100%}
+.assetRight #adapter .libForm{grid-template-columns:1fr}
+.assetRight #adapter input:not([type=checkbox]){margin:4px 0;width:100%}
+.assetRight p{overflow-wrap:anywhere;line-height:1.65;font-size:12.5px;color:var(--sub)}
+
+/* =========================================================================
+   4. Main Custom Workbench Right Panel (Streamlined & Scannable)
+   ========================================================================= */
+.customBench .identity button{max-width:min(30vw,360px);overflow:hidden;text-overflow:ellipsis;display:block;white-space:nowrap}
+.customBench .identity svg{vertical-align:middle;margin-right:6px}
+.benchPanel{min-height:0;overflow:auto;padding:14px 16px 24px}
+.secHead{display:flex;align-items:center;justify-content:space-between;margin:16px 0 8px}
+.secHead:first-child{margin-top:0}
+.secHead h3,.benchPanel h3{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--sub);margin:14px 0 8px;display:flex;align-items:center;justify-content:space-between}
+.secHead h3{margin:0}
+
+/* Compact Live Field Status Pill */
+.fieldState{
+ width:100%;padding:8px 12px;border-radius:var(--radius);
+ justify-content:flex-start;gap:8px;
+ background:var(--surface);border:1px solid var(--line-strong);
+ color:#e2e8f0;font-size:12.5px;font-weight:500;margin:0 0 10px;
+}
+.fieldState:hover{border-color:rgba(59,130,246,0.45);background:var(--raised)}
+.fieldState b{margin-left:auto;color:var(--sub);font-size:16px}
+.fieldState .stateDot{width:7px;height:7px;border-radius:50%;flex:none;background:var(--accent)}
+.fieldState.is-ready .stateDot{background:var(--ok);box-shadow:0 0 8px rgba(16,185,129,0.6)}
+.fieldState.is-error .stateDot{background:var(--danger)}
+.fieldState.is-busy .stateDot{background:var(--gold)}
+
+/* Active Resource Stack Cards */
+.assetStack{display:grid;gap:6px;margin-bottom:10px}
+.benchPanel [data-pick]{
+ border:1px solid var(--line);padding:9px 11px;
+ white-space:normal;overflow-wrap:anywhere;text-align:left;width:100%;
+ background:var(--surface);justify-content:flex-start;gap:10px;
+ border-radius:var(--radius);margin:0;
+}
+.benchPanel [data-pick]:hover{border-color:rgba(59,130,246,0.5);background:var(--raised)}
+.benchPanel [data-pick] small{display:block;margin-bottom:2px;color:var(--sub);font-size:11px}
+.benchPanel [data-pick] em{font-style:normal;font-size:13px;font-weight:500;color:#f1f5f9;display:block}
+.benchPanel [data-pick] svg{
+ color:var(--mint);width:17px;height:17px;
+}
+.benchPanel [data-pick] b{margin-left:auto;font-size:18px;color:var(--muted);font-weight:400}
+
+/* Compact Disclosure Badge (Replaces Giant Amber Banner Clutter) */
+.physicsBadge{
+ border:1px solid rgba(245,158,11,0.22);background:rgba(245,158,11,0.06);
+ border-radius:var(--radius);padding:6px 10px;margin:8px 0;
+}
+.physicsBadge summary{
+ display:flex;align-items:center;gap:7px;color:#fcd34d;font-size:11.5px;font-weight:500;list-style:none;
+}
+.physicsBadge summary::-webkit-details-marker{display:none}
+.physicsBadge summary svg{color:#f59e0b;flex:none}
+.physicsBadge p{margin:6px 0 2px;font-size:11.5px;line-height:1.55;color:#cbd5e1}
+
+.physicsNotice{
+ display:flex;gap:10px;align-items:flex-start;
+ background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);
+ border-radius:var(--radius);padding:10px 12px;font-size:12px;line-height:1.6;
+ color:#fde68a;text-align:left;overflow-wrap:anywhere;margin-bottom:10px;
+}
+.physicsNotice>svg{color:#f59e0b;flex:none;margin-top:2px}
+.physicsNotice strong{display:block;color:#fef3c7;font-weight:600;font-size:13px;margin-bottom:2px}
+.physicsNotice .scopeMeasure{color:#a7f3d0;border-top:1px solid rgba(245,158,11,0.22);margin-top:6px;padding-top:6px}
+.physicsNotice .scopeFlag{color:#fca5a5;margin-top:4px}
+#kitScope{margin-bottom:10px}
+
+.benchPanel fieldset{padding:0;border:none;min-width:0;margin:0}
+.benchPanel fieldset:disabled{opacity:.68}
+.benchPanel label{display:block;color:var(--sub);font-size:12px;margin-top:10px}
+.benchPanel input,.benchPanel select{display:block;margin-top:5px;color:var(--text);width:100%;height:34px}
+.benchPanel .libForm{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.benchPanel .libForm label{margin:0}
+.benchPanel p,.compactHint{font-size:12px;color:var(--sub);line-height:1.55;margin:8px 0}
+.benchPanel button:not([data-pick]):not(.primary):not(.fieldState):not(.flySelect){
+ border:1px solid var(--line-strong);background:var(--surface);color:#cbd5e1;
+ height:32px;padding:0 11px;font-size:12px;
+}
+.benchPanel button:not([data-pick]):not(.primary):not(.fieldState):not(.flySelect):hover:not(:disabled){
+ border-color:var(--accent);color:#fff;background:var(--raised);
+}
+.fieldActions{gap:6px;margin:10px 0}
+.fieldActions button{flex:1}
+
+#mapRead canvas{width:100%;max-height:220px;object-fit:contain;margin-top:10px;image-rendering:pixelated;border-radius:6px;border:1px solid var(--line)}
+#benchMessage{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--sub);font-size:12.5px;flex:1;min-width:0}
+#report{color:var(--mint);font-size:12.5px;padding:6px 10px;border:1px solid rgba(56,189,248,0.3);border-radius:var(--radius)}
+.customBench .trust pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:35vh;overflow:auto}
+.customBench #launchError{color:#fda4af}
+
+/* =========================================================================
+   5. Magnetic Field Preview Card, Terrain & Ore Editors, World Map Picker
+   ========================================================================= */
+.magEdit,.fieldCard,#layerPanel,.importDrawer{
+ border:1px solid var(--line-strong);border-radius:10px;
+ background:var(--surface);margin:0 0 10px;padding:0 12px;
+}
+.magEdit summary,#layerPanel>summary,.importDrawer>summary{
+ color:#e2e8f0;cursor:pointer;font-size:13px;font-weight:600;padding:10px 0;
+}
+.importDrawer .libLine{margin:0 0 12px}
+.fieldCard{padding:12px 13px;font-size:12.5px}
+.fieldTitle,.precompute{color:#f1f5f9;font-weight:600;font-size:13px}
+.fieldTitle,.fieldRange,.fieldSwitch{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.fieldCard output,.fieldCard small,.fieldRange{color:var(--sub);font-size:11.5px;line-height:1.5}
+.fieldRange span{font-variant-numeric:tabular-nums;color:#cbd5e1;font-family:var(--mono);font-size:11px}
+.fieldRange .unit{color:var(--muted)}
+.fieldCard output{display:block;margin:7px 0 2px}
+.fieldSwitch{background:var(--input);border:1px solid var(--line);border-radius:8px;padding:3px;margin:8px 0}
+.fieldSwitch button{flex:1;min-width:0;font-size:12px;height:28px;border:0!important;background:transparent!important;color:var(--sub)!important;border-radius:6px}
+.fieldSwitch button[aria-pressed=true]{background:var(--raised)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.08)}
+.fieldImage{
+ position:relative;display:flex;align-items:center;justify-content:center;
+ background:#0a0f16;border-radius:7px;overflow:hidden;border:1px solid var(--line);
+}
+.fieldImage canvas{cursor:crosshair;max-width:100%;width:auto;height:185px;max-height:26vh}
+.fieldImage b{
+ position:absolute;top:6px;right:6px;background:rgba(9,12,17,0.8);
+ border:1px solid rgba(255,255,255,0.1);border-radius:5px;padding:3px 7px;
+ color:#e2e8f0;font:600 10.5px var(--mono);pointer-events:none;
+}
+.fieldImage .fieldHover{
+ position:absolute;bottom:5px;max-width:96%;margin:0;padding:3px 8px;
+ background:rgba(9,12,17,0.88);color:#f8fafc;border-radius:5px;
+ font:11px var(--mono);pointer-events:none;
+}
+.fieldImage .fieldHover:empty{display:none}
+.fieldScale{
+ height:6px;border-radius:99px;margin:9px 0 5px;
+ background:linear-gradient(90deg,#1d4ed8,#3b82f6,#7dd3fc,#e2e8f0,#fdba74,#f97316,#dc2626);
+}
+.fieldError{
+ padding:10px 12px;line-height:1.55;font-size:12px;color:#fecaca;
+ border:1px solid rgba(244,63,94,0.3);border-radius:var(--radius);
+ background:rgba(244,63,94,0.08);margin:8px 0;overflow-wrap:anywhere;
+}
+.fieldError button{margin-top:6px;background:var(--surface)}
+
+/* Geo Source Bar (Compact 4-button Strip so Field Preview stays Above the Fold) */
+.geoPanel{padding:0 0 10px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.geoPanel .assetHeading{margin:0;padding:0 0 8px;font-size:12.5px;color:var(--sub)}
+.geoTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.geoTabs button,#sameBounds,#leaveSource{
+ font-size:11.5px;padding:6px 4px;height:30px;white-space:nowrap;
+ background:var(--surface);border:1px solid var(--line-strong);border-radius:7px;color:#cbd5e1;
+}
+.geoTabs button:hover,#leaveSource:hover,#sameBounds:hover{border-color:var(--accent);color:#fff}
+.geoTabs button[aria-pressed=true]{background:var(--accent-soft);color:#93c5fd;border-color:rgba(59,130,246,0.5)}
+#leaveSource,#sameBounds{color:var(--mint);padding:4px 9px}
+.geoPanel label{display:block;min-width:0;font-size:12px;color:var(--sub);margin-top:9px}
+.geoPanel input:not([type=checkbox]),.geoPanel select{width:100%;margin-top:5px;font-size:12.5px}
+.geoPanel .libLine{margin-top:8px}
+.geoPanel #placeQuery{flex:1;margin:0}
+.geoPanel .primary{margin-top:10px;width:100%;height:36px}
+#areaOrigin{display:block;line-height:1.55;color:var(--muted);margin:8px 0;font-size:11.5px}
+#geoMessage:empty{display:none}
+#physicsReport,#geoMessage,#gridHint{font-size:12px;color:var(--mint)}
+
+.assetBody.choosingSite:has(.surveyMap) #libStats{display:none}
+.assetBody.choosingSite:has(.surveyMap) #libName{font-size:0}
+.assetBody.choosingSite:has(.surveyMap) #libName:after{content:'世界地图 · 框选测区';font-size:15px}
+.assetBody.choosingSite:has(.surveyMap) #libType{font-size:0}
+.assetBody.choosingSite:has(.surveyMap) #libType:after{content:'WGS84';font-size:11.5px}
+.assetPage:has(.choosingSite) #applyBench{display:none}
+.assetBody:has(.surveyMap) :is(#assetInfo,#libPane>:not(.geoPanel),#leaveSource){display:none}
+.assetPage:has(.surveyMap):has(#geoMessage:empty) #libMsg{display:none}
+.assetPage:has(.surveyMap) #fitBench{display:none}
+.inspectBox .surveyMap{position:absolute;inset:0;z-index:10;background:#101824;touch-action:none;font:12.5px var(--font)}
+.surveyMap.selectArea{cursor:crosshair}
+.surveyMap .geoTools,.surveyMap .geoSize,.surveyMap .geoHelp{
+ position:absolute;z-index:800;color:#f8fafc;background:rgba(15,20,28,0.9);
+ border:1px solid rgba(255,255,255,0.14);border-radius:8px;
+ box-shadow:0 4px 16px rgba(0,0,0,0.45);white-space:nowrap;pointer-events:none;
+}
+.surveyMap .geoTools{display:flex;align-items:center;padding:3px;top:10px;right:10px;pointer-events:auto;gap:2px}
+.surveyMap .geoTools button{font-size:12px;padding:6px 10px;border-radius:6px}
+.surveyMap .geoTools [aria-pressed=true]{color:#fff;background:#2563eb}
+.surveyMap .geoTools .geoClose{border-left:1px solid var(--line-strong);margin-left:3px;border-radius:0 6px 6px 0}
+.surveyMap .geoSize,.surveyMap .geoHelp{transform:translateX(-50%);padding:5px 10px;font-size:11.5px}
+.surveyMap .geoHelp{bottom:42px;left:50%}
+.surveyMap .geoSize{font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.surveyMap .geoSize.invalid,#gridHint.invalid{color:#fbbf24}
+.surveyMap .geoBounds{
+ --edge:#2563eb;position:absolute;border:2px solid var(--edge);background:rgba(59,130,246,0.16);
+ box-shadow:0 0 0 1px rgba(255,255,255,0.85),0 0 0 100vmax rgba(5,10,18,0.22);z-index:620;pointer-events:none;
+}
+.surveyMap .geoBounds.invalid{--edge:#ef4444;background:rgba(239,68,68,0.18)}
+.surveyMap .geoBounds i{position:absolute;width:24px;height:24px;pointer-events:auto;display:grid;place-items:center;cursor:nwse-resize}
+.surveyMap .geoBounds i::before{content:'';width:10px;height:10px;background:#fff;border:2px solid var(--edge);border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,0.45)}
+.surveyMap [data-corner^=n]{top:-13px}.surveyMap [data-corner^=s]{bottom:-13px}
+.surveyMap [data-corner$=w]{left:-13px}.surveyMap [data-corner$=e]{right:-13px}
+.surveyMap .geoBounds :is([data-corner=sw],[data-corner=ne]){cursor:nesw-resize}
+.surveyMap .geoBounds.tiny i{display:none}
+.assetPage .surveyMap .leaflet-bar a,.assetPage .surveyMap .leaflet-control-attribution a{color:#1d4ed8}
+
+/* Ore, Strata, Hangar & Resolution Controls */
+#mineCheck,.surveyModel{
+ display:block;padding:9px 11px;border:1px solid var(--line-strong);border-radius:var(--radius);
+ background:var(--input);color:#cbd5e1;line-height:1.55;font-size:12px;margin:8px 0;
+}
+#mineCheck.bad{background:rgba(244,63,94,0.1);border-color:rgba(244,63,94,0.35);color:#fecaca}
+.oreTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:4px 0 10px}
+.oreTools button,.sketchHead button{
+ font-size:12px;background:var(--surface);border:1px solid var(--line-strong);
+ min-height:32px;padding:4px 8px;color:#cbd5e1;
+}
+.oreTools [aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);color:#93c5fd}
+.oreTools #delMine{color:#fda4af}
+#oreOutline{padding:10px;background:var(--input);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:10px}
+#oreOutline .sketchHead{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--sub)}
+#oreOutline svg{display:block;width:100%;height:170px;touch-action:none}
+#oreOutline [data-node]{cursor:grab}#oreOutline [data-edge]{cursor:copy}
+#oreOutline button{font-size:11.5px;min-height:28px;padding:3px 9px}
+#oreOutline small{display:block;font-size:11.5px;line-height:1.5;margin-top:6px;color:var(--sub)}
+#oreOutline .bad{color:var(--gold)}
+#bodyInputs .rockVector{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#bodyInputs .rockVector input{padding-inline:6px}
+.oreAxes{position:absolute;pointer-events:none;z-index:3;width:0;height:0}
+.oreAxes button{--axis:#fb7185;position:absolute;display:grid;place-items:center;width:26px;height:26px;padding:0;left:-13px;top:-13px;color:var(--axis);background:rgba(9,12,17,0.92);border:1px solid currentColor;border-radius:50%;font-size:11.5px;pointer-events:auto;touch-action:none;cursor:move;transform:rotate(var(--rot)) translateX(var(--arm)) rotate(calc(-1 * var(--rot)))}
+.oreAxes button:nth-child(2){--axis:#34d399}.oreAxes button:nth-child(3){--axis:#60a5fa}
+.oreAxes button:before{content:"";position:absolute;top:50%;right:50%;width:calc(var(--arm) - 18px);height:1.8px;background:var(--axis);transform-origin:right;transform:rotate(var(--rot)) translateX(-14px);pointer-events:none}
+
+.crossPlot{width:100%;height:74px;background:var(--input);border:1px solid var(--line);border-radius:6px;margin:4px 0 6px}
+.hangarHead,.kitPicker,.kitActions,.kitPair,.strataHead,.rockVector{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.hangarHead h3,.kitGroup h3{font-size:13px;font-weight:600;margin:10px 0 6px}
+.kitPicker{padding:9px 11px;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius);align-items:flex-end}
+.kitPicker button,.kitActions button:not(.primary){background:var(--surface);color:#cbd5e1;border:1px solid var(--line-strong);height:34px}
+.kitPicker button:hover,.kitActions button:not(.primary):hover{color:#fff;border-color:var(--accent)}
+.kitPicker label,.kitActions button,.rockVector label{flex:1;min-width:0}
+.kitFields{min-width:0;border:0;padding:0;margin:0}
+.kitActions{position:sticky;top:-14px;background:var(--panel);padding:10px 0;z-index:2;border-bottom:1px solid var(--line);margin-bottom:8px}
+.kitFields label,.kitPicker label{display:block;font-size:12px;color:var(--sub);min-width:0}
+.kitFields input,.kitFields select,.kitPicker select{width:100%;margin-top:5px;height:34px;display:block;font-size:12.5px;color:var(--text)}
+.kitFields label{margin:0 0 9px}
+.kitPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.kitGroup{border-top:1px solid var(--line);margin-top:10px;padding-top:4px}
+.kitFields input[type=checkbox]{display:inline-block;width:auto;height:auto;vertical-align:middle;margin:0 5px 0 0}
+.scopeCaption{display:block;margin:-2px 0 10px;font-size:11.5px;color:var(--sub);line-height:1.5}
+.scopeCaption.applied{color:#6ee7b7}
+.kitNote{font-size:11.5px;color:var(--sub);margin-top:8px;line-height:1.55;overflow-wrap:anywhere}
+.kitNote strong{color:#fcd34d;font-weight:500}
+.layerList{margin-bottom:12px;display:grid;gap:4px}
+.layerList button{justify-content:flex-start;width:100%;padding:8px 10px;gap:8px;white-space:normal;text-align:left;font-size:12.5px;border:1px solid var(--line);background:var(--input)}
+.layerList button[aria-pressed=true]{background:var(--accent-soft);border-color:rgba(59,130,246,0.45)}
+.layerList i{width:10px;height:16px;border-radius:3px;flex:none;box-shadow:none}
+.layerList small{margin-left:auto;white-space:nowrap;font-size:11px;font-family:var(--mono)}
+#strataMsg{font-size:12px;color:var(--gold)}
+
+.resolution{margin:8px 0 10px;display:grid;gap:8px}
+.resolution label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--sub);margin:0}
+.resolution label select{width:170px;height:30px;line-height:28px;margin:0;font-size:12px}
+.benchPanel .surveyTools button{font-size:12px;padding:0 10px;flex:1}
+.benchPanel [data-measure=info]{min-height:2.6em;font-variant-numeric:tabular-nums}
+.benchPanel .surveyNotes{font-size:12px;line-height:1.6;color:var(--sub)}
+
+.assetWarning{
+ padding:9px 11px;background:rgba(245,158,11,0.08);color:#fde68a;
+ border:1px solid rgba(245,158,11,0.3);border-radius:var(--radius);font-size:12px;line-height:1.55;margin:8px 0;
+}
+.flightChoice,#restoredSurvey{
+ padding:9px 11px;margin:0 0 10px;background:var(--surface);
+ border:1px solid var(--line-strong);border-left:3px solid var(--accent);
+ font-size:12px;line-height:1.6;border-radius:var(--radius);
+}
+.flightChoice small{display:block;color:var(--sub)}
+#restoredSurvey button{margin:5px 6px 0 0;padding:4px 9px;background:var(--raised);border:1px solid var(--line-strong)}
+
+#trackPlane{margin:2px;height:28px;line-height:26px;padding:0 24px 0 8px;border-radius:6px;color:#e2e8f0;background:var(--surface);border:1px solid var(--line-strong);font-size:12px}
+#fleetRead .flySelect{
+ color:var(--craft);width:100%;font-size:12.5px;justify-content:space-between;
+ padding:8px 10px;margin-bottom:4px;border:1px solid var(--line);background:var(--surface);
+}
+#fleetRead .flySelect[aria-pressed=true]{background:var(--raised);border-color:var(--craft)}
+
+[data-terrain-audit]{border-top:1px solid var(--line);margin-top:10px}
+[data-terrain-views]>div{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+[data-terrain-views] button{font-size:11.5px;height:28px;color:#cbd5e1;background:var(--surface);border:1px solid var(--line);padding:0 9px}
+[data-terrain-views] button[aria-pressed=true]{color:#93c5fd;background:var(--accent-soft);border-color:rgba(59,130,246,0.45)}
+[data-terrain-views] small{display:block;font-size:11px;line-height:1.55;padding:6px 0;color:var(--sub)}
+#locations button{margin-top:6px;text-align:left;font-size:12px;width:100%;white-space:normal}
+
+/* =========================================================================
+   6. Clean Responsive Adaptation (Preserves 3-Column Desktop Down to 920px)
+   ========================================================================= */
+@media(max-width:1180px){
+ .assetBody{grid-template-columns:208px minmax(0,1fr) 326px}
+ .assetCenter,.assetRight,.assetRail{padding:12px}
+}
+@media(max-width:920px){
+ .assetBody{display:flex;flex-direction:column;overflow:auto}
+ .assetRail,.assetRight,.assetCenter{flex-shrink:0;overflow:visible;border:0}
+ .assetRail{padding-bottom:6px;border-bottom:1px solid var(--line)}
+ .assetRail .assetHeading{display:none}
+ #libList{display:flex;overflow:auto;gap:8px;margin-top:8px;padding-bottom:4px}
+ .resourceEntry{flex:0 0 210px}
+ .assetItem{height:100%}
+ .assetCenter{height:max(380px,50dvh)}
+ .assetBread button:not(#libBack){display:none}
+ dialog:has(.assetPage) h2{padding-left:96px}
+ .shelves{gap:12px}
+}
+@media(max-width:720px){
+ .shelves{grid-template-columns:1fr}
+ .jumpAsset{display:flex;gap:4px}
+ .assetPage .jumpAsset button{border:1px solid var(--line-strong);padding:6px 10px;height:32px;font-size:12px}
+ .assetPage .assetFoot #libMsg{flex-basis:100%;order:-1;max-height:42px;overflow:auto}
+ .geoTabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Aerial source comparison is local to the resource preview. */
+.siteEvidence,.sitePhoto header,.sitePhoto footer,.photoControls{
+ display:flex;align-items:center;justify-content:space-between;gap:8px
+}
+.siteEvidence{margin-top:11px;line-height:1.45;font-size:13px}
+.siteEvidence small{display:block;color:var(--sub);font-size:11.5px}
+.siteEvidence.disputed small{color:#ffc173}
+.siteEvidence button,.sitePhoto button{
+ flex-shrink:0;border:1px solid #3a6373;color:#9de3f2;background:#112632;
+ font-weight:550;font-size:12px;padding:6px 11px;border-radius:7px
+}
+.siteEvidence button:hover,.sitePhoto button:hover,.photoControls [aria-pressed=true]{
+ background:#194258;border-color:#6ac6e6;color:#effbff
+}
+.sitePhoto{
+ position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;
+ padding:12px;gap:8px;font-size:12px;background:#0d151e;overflow:auto
+}
+.sitePhoto header{padding:0 0 5px;min-height:0;height:auto}
+.sitePhoto header b{font-weight:600;line-height:1.5}
+.sitePhoto footer{color:var(--sub);font-size:11px;flex-wrap:wrap}
+.sitePhoto footer a{color:#99dded}
+.sitePhoto p{font-size:12px;line-height:1.5;color:#d3dee9;margin:0}
+.photoFrame{
+ flex:1;min-height:96px;overflow:hidden;position:relative;display:grid;place-items:center;
+ background:#081018;border-radius:6px;container-type:size
+}
+.photoMap{position:relative;width:min(100cqw,calc(100cqh * var(--aspect)));aspect-ratio:var(--aspect);transform-origin:0 0}
+#content .photoMap img{display:block;width:100%;height:100%;position:absolute;inset:0;margin:0;border-radius:0;max-height:none;object-fit:fill}
+.sitePhoto .photoMap button{
+ position:absolute;transform:translate(-50%,-50%) scale(calc(1 / var(--zoom)));
+ display:grid;place-items:center;width:22px;height:22px;padding:0;border:2px solid #ffcd67;
+ border-radius:50%;font-size:12px;color:#fff2cc;background:#573a1214;box-shadow:0 0 0 1px #301c0b
+}
+.sitePhoto .photoMap button:hover{background:#ffdc7726;border-color:white}
+.photoMap button span{
+ position:absolute;left:16px;bottom:14px;min-width:17px;line-height:17px;padding:1px 3px;
+ color:#241a0c;font-weight:700;font-size:11px;border-radius:5px;background:#ffcd67
+}
+.siteEvidence>div{flex:1;min-width:0}
+.siteEvidence [hidden]{display:none}
+@media(max-width:1120px){
+ .siteEvidence{gap:5px;flex-wrap:wrap}
+ .siteEvidence button{font-size:11.5px;padding:5px 6px}
+ .siteEvidence>div{flex-basis:160px}
+}
+.photoControls{justify-content:center;gap:5px}
+.photoControls:empty,.assetBody.choosingSite .siteEvidence{display:none}
+.photoControls button{padding:3px 14px}
+@media(max-height:720px),(max-width:720px){
+ .sitePhoto{gap:4px;padding:6px}
+ .sitePhoto header b,.sitePhoto p{font-size:11px}
+ .siteEvidence{margin-top:5px}
+ .assetCenter:has(.siteEvidence){min-height:400px}
+ .sitePhoto:has(.photoControls:not(:empty)) .photoFrame{min-height:120px}
+}
+
+#options [data-real-toggle][hidden],#inspectNav [data-photo-switch][hidden]{display:none}
+#options [data-nearby]{margin:5px 0 8px;justify-content:center;font-size:12px;width:100%}
+#options [data-real-status]{color:var(--sub)}
+[data-map-credit]>span{font-size:11px;line-height:1.3;max-width:250px}
+#inspectNav [data-photo-switch].lit{background:#123334;border-color:#377779;color:#a1f1df}
+
+[data-scenery-record]{font-size:12px;line-height:1.65;color:var(--sub);padding:6px 0}
+#stage #options [data-real-toggle][hidden]{display:none}
+
+.inspectFooter [data-map-credit]:not(:empty){background:rgba(8,16,23,.84);color:#dce9f3;border-radius:6px;padding:5px 8px;align-items:center}
+.inspectFooter [data-map-credit] a{color:#bcdfe9}
+
+.sceneryProgress{position:absolute;inset:auto auto 46px 50%;translate:-50% 0;max-width:90%;width:max-content;padding:8px 12px;background:#0b1929eb;border:1px solid #b9d6f02e;border-radius:8px;font-size:12px;line-height:1.4;color:#dcf6fa;pointer-events:none}
+.sceneryProgress::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;margin:0 8px 1px 0;background:#6de0cd}
+.inspectBox:has(#inspectCanvas[data-world-mode="scene"][data-scenery="active"][data-region="active"]){background:linear-gradient(#7899b5,#c3d9e6 42%,#a5bbc2)}
+.siteEvidence [data-live-imagery]{line-height:1.4}

@@ -1,0 +1,24 @@
+{
+  "source_functions": {
+    "is_point_on_easting_edge": "c2adb253e86abf98591a331fbd25582336c0e8c284ed2b6de84ebf61e49434ec",
+    "is_point_on_northing_edge": "01a05539dd321e5683a736452c3ca125c78c98a629b3e72135bc266adcde9086",
+    "is_point_on_upward_edge": "18f102fc338e5d752fbe6ef30a6bfcc13d1e15d2ebbe72a71609b7a46f36ecf7",
+    "is_point_on_edge": "49bd103e2073abea732bd249f26e64be22a457d08af68b2dbf843d57f5941c85",
+    "is_interior_point": "1866328b4d6336fe81cbd39e1f24743f546b9cc1cae2db53dd44cb8a81e59585",
+    "_safe_atan2": "2bdb9d8a7dcabd26e48b738f6704e3b50e6ff10a6f5ae3a4219c7419ba535e02",
+    "kernel_ee": "da71dda621715836f6b781d5cdbbd1c9d60885a35668de798651a5b37bf0f38f",
+    "kernel_nn": "d3c8fadb518c8cb577e040ec4e6c2d796b978765797aa3d242b294865674bb84",
+    "kernel_uu": "56899094de39a52893692c067f39aa8a0f7cf245b5dab70adeb88b597e3c18a4",
+    "_safe_log": "eb11e1db263c9968c4b7050e54b0daad4f5f4e20d1cb8a1d657d074805305774",
+    "kernel_en": "71fc075ccc147e5c567d9ff97bd49e5faef4a761d429a1c9df37d247b3ff970b",
+    "kernel_eu": "76994707941c7cbe9af009d24a22fba6578d63ef5a1733d53283a90769e6f0f6",
+    "kernel_nu": "76754d184208f260287186f0f77fc188d3fadffceb79764f332e5124f3d099c0",
+    "is_point_on_east_face": "74213232c35947ede94d3d50a0b727453471b397e90005d2abdf95b3460588c6",
+    "is_point_on_north_face": "7fbacfd798fcbbbee6f4f2933d58e2d4c3babb0b61cbf8b70c6a1e8569c9a6ac",
+    "is_point_on_top_face": "cf5017e22b3a729f488f5a9599c0f7cfdbecb232cc48e1ee5a705acd5b26817f",
+    "magnetic_field": "ed25d52e4009e6379778564b2daf712bbe9a2b2579c20f75f378196bf31f6ac6"
+  },
+  "generated_sha256": "24ed4709dc492f48343ef98974958716d438d918a67834c116d29896547a23a5",
+  "only_scalar_math_mapping": true,
+  "functions": 17
+}

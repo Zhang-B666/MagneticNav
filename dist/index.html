@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>航磁探测 · 仿真实验</title><link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="vendor/maps/node_modules/leaflet/dist/leaflet.css">
+<script src="vendor/maps/node_modules/leaflet/dist/leaflet.js"></script>
+<link rel="stylesheet" href="mission/style.css"><link rel="stylesheet" href="mission/studio.css">
+<link rel="stylesheet" href="mission/flightLink.css">
+<link rel="stylesheet" href="mission/photoLayer.css">
+<link rel="preload" href="vendor/fonts/noto-sans-sc-ui.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="mission/console.css">
+<link rel="stylesheet" href="mission/paperDialogs.css">
+<link rel="stylesheet" href="mission/paperLibrary.css">
+<link rel="stylesheet" href="/mission/i18n/ui.css">
+<script type="module" src="/mission/i18n/ui.js"></script>
+
+<script>const runId=new URLSearchParams(location.search).get("run");if(/^run_[a-f0-9]{12}$/.test(runId))location.replace("/review.html?run="+runId)</script>
+<script type="importmap">{"imports":{"three":"/vendor/three.module.js"}}</script></head>
+<body data-booting>
+<header>
+<a class="brand" href="/?bench=1"><svg viewBox="0 0 46 38" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 30 18 6l6 9 5-7 14 22-14-11-9 12-7-8Z"/><path d="m9 32 6-3 5 6 10-11 8 6" stroke="#38bdf8"/></svg>航磁<span>探测</span></a>
+<button id="customMode" data-icon="return">返回主实验台</button>
+<button id="experiments" data-icon="over">仿真实验</button>
+<div class="segment" id="modes"><button data-mode="solo">单机测量</button><button data-mode="team">三机分区</button></div>
+<button id="fresh" data-icon="plus">新建实验</button>
+<button id="logs" data-icon="book">实验记录</button>
+<button id="more" data-icon="layers">资源库</button>
+<am-language></am-language>
+</header>
+<main>
+<section id="stage">
+<canvas id="gl" aria-label="交互三维地形"></canvas><div class="shade"></div><canvas id="hud"></canvas>
+<div class="identity"><button id="about" data-icon="pin">示例 · 阿尔卑斯山露头</button>
+<div><i></i><span id="state"></span> <span id="title"></span></div></div>
+<div id="queueNote" class="float" role="status" hidden></div>
+<div class="float segment" id="views">
+<button data-view="over" data-icon="over">航测</button><button data-view="chase" data-icon="cam">跟飞</button><button data-view="map" data-icon="field">磁场曲面</button><button data-view="ore" data-icon="ore">地下透视</button>
+<button id="paths" type="button" data-icon="trail" aria-pressed="false">飞行轨迹</button>
+</div>
+<div class="float" id="tools">
+<button id="reset" data-icon="north" title="复位视角"></button><button id="plus" data-icon="plus" title="放大"></button><button id="minus" data-icon="minus" title="缩小"></button><button id="layers" data-icon="layers" title="图层"></button><button id="clean" data-icon="clean" title="沉浸视图 · Esc 返回"></button>
+</div>
+<div class="float" id="options" hidden><strong>地图图层</strong>
+<label><input type="checkbox" id="plan" autocomplete="off">规划航线</label>
+<label><input type="checkbox" id="waves" checked>通信波前</label><label><input type="checkbox" id="heat" checked>地形磁图</label>
+<label><input type="checkbox" id="aircraft" checked>透视时显示无人机</label><label><input type="checkbox" id="lines" checked>磁感线示意</label>
+<label><input type="checkbox" id="marks" checked>异常峰标记</label><label><input type="checkbox" id="contour">地形等高线</label></div>
+<button id="exit" class="float" data-icon="clean" title="退出沉浸视图" hidden></button>
+<div id="probe" class="float" hidden></div>
+<div id="statusLine"><button id="credit">FATDOM-DB　/　© swisstopo ↗</button><span id="note"></span></div>
+<div id="large" class="float" hidden><div class="row"><h2>磁场图</h2><small id="largeInfo"></small><button id="small" data-icon="close" title="收起磁场图"></button></div>
+<canvas id="detailMap"></canvas><div class="gradient"></div><div class="legend"><span>负异常</span><span>相对强度</span><span>正异常</span></div></div>
+<div id="load"><strong>航磁<span>探测</span></strong><span id="status">正在准备实验资源…</span></div>
+</section>
+<aside id="drawer">
+<div id="tabs"><button data-tab="monitor">飞行监测</button><button data-tab="geology">矿体编辑</button><button data-tab="settings">任务设置</button></div>
+<section id="monitor" class="page">
+<section><div class="row"><h2>磁场图</h2><select id="scope" aria-label="磁场图来源"></select><button id="expand" data-icon="clean" title="放大磁场图"></button></div>
+<div id="fieldbox"><canvas id="field" aria-label="实时磁异常图"></canvas><small id="mapInfo"></small></div>
+<div class="gradient"></div><div class="legend"><span>负异常</span><span>相对强度</span><span>正异常</span></div>
+<button id="inputs" title="查看观测来源和交换记录"></button></section>
+<section><div class="row"><h2 id="airTitle">飞行状态</h2><small id="radioState"></small></div>
+<div id="ships"></div><div id="flightStats"></div></section>
+<section id="scoring"><div class="row"><h2>峰位偏差</h2><select id="series" aria-label="误差曲线"></select><button id="definition" data-icon="info" title="查看误差定义"></button></div>
+<div class="row"><strong id="error"></strong><button id="results" title="查看峰值与矿体对照"><span id="coverage"></span> 对照 ↗</button></div>
+<canvas id="chart" aria-label="水平定位误差随实验用时变化，点击定位历史时刻"></canvas>
+</section>
+</section>
+<section id="geology" class="page form" hidden></section>
+<section id="settings" class="page form" hidden></section>
+</aside>
+</main>
+<footer>
+<div id="controls">
+<button id="start" class="primary"></button>
+<button id="stop" title="结束并归档" hidden>结束</button>
+<button id="back" data-icon="back" title="回到起点"></button>
+<output id="time"></output>
+<div class="track"><input id="seek" type="range" aria-label="实验时间" min="0" max="132" value="0" step=".1"><div id="ticks"></div></div>
+<select id="speed" aria-label="运行或回放速度"><option>0.5×</option><option>1×</option><option selected>2×</option><option>4×</option><option>8×</option></select>
+<button id="takeover" hidden>接管</button><button id="saveStatus" title="飞行存档状态"></button>
+<button id="download" data-icon="down" title="导出当前数据">导出</button>
+</div></footer>
+<button id="toggleSide" class="float" data-icon="field">监测</button>
+<div id="toast" role="status" hidden></div>
+<dialog id="dialog" role="dialog" aria-modal="true"><div class="row"><h2></h2><am-language></am-language><button id="close" data-icon="close" title="关闭" aria-label="关闭"></button></div><div id="content"></div></dialog>
+<script type="module" src="mission/main.js"></script></body></html>

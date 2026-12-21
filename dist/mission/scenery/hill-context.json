@@ -1,0 +1,60 @@
+{
+  "credit": "SWISSIMAGE ©swisstopo · swissALTI3D ©swisstopo",
+  "crs": "+proj=aeqd +lat_0=46.6058625 +lon_0=9.6299545 +datum=WGS84 +units=m +type=crs",
+  "origin": [
+    0,
+    0,
+    2153.7236328125
+  ],
+  "side": 481,
+  "step_m": 5,
+  "half_m": 1200,
+  "orientation": "north first, local Z in decimetres",
+  "tiles": [
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2023_2766-1162/swissalti3d_2023_2766-1162_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2023_2766-1163/swissalti3d_2023_2766-1163_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2023_2766-1164/swissalti3d_2023_2766-1164_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2023_2766-1165/swissalti3d_2023_2766-1165_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2023_2767-1162/swissalti3d_2023_2767-1162_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2023_2767-1163/swissalti3d_2023_2767-1163_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2023_2767-1164/swissalti3d_2023_2767-1164_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2023_2767-1165/swissalti3d_2023_2767-1165_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2023_2768-1162/swissalti3d_2023_2768-1162_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2023_2768-1163/swissalti3d_2023_2768-1163_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2023_2768-1164/swissalti3d_2023_2768-1164_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2023_2768-1165/swissalti3d_2023_2768-1165_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2023_2769-1162/swissalti3d_2023_2769-1162_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2023_2769-1163/swissalti3d_2023_2769-1163_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2023_2769-1164/swissalti3d_2023_2769-1164_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2023_2769-1165/swissalti3d_2023_2769-1165_2_2056_5728.tif"
+  ],
+  "image_size": [
+    2925,
+    2925
+  ],
+  "imagery": {
+    "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/{x}/{y}.jpeg",
+    "zoom": 17,
+    "x": [
+      69036,
+      69047
+    ],
+    "y": [
+      46305,
+      46316
+    ],
+    "tile_count": 144,
+    "bounds": [
+      -1200,
+      -1200,
+      1200,
+      1200
+    ],
+    "step_m": 0.8205128205128205,
+    "north_up": true,
+    "product": "https://www.swisstopo.admin.ch/en/orthoimage-swissimage-10",
+    "terms": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices"
+  },
+  "terrain_sha256": "5d2a0f88859c34013dbc06d38e24af59bdb648de6d231bf142b404016e0f6c52",
+  "image_sha256": "75ddc2937fcbf37be71d9f47a3bfec5ecf2e02942153415d4e118388ab6d6a19"
+}

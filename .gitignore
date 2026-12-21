@@ -1,0 +1,47 @@
+# Experiments, downloaded data, logs, and temporary test profiles
+/user_workspace/
+/workspace/
+/output/
+/.playwright-cli/
+/.pytest_cache/
+/geo_vendor/
+**/__pycache__/
+*.py[cod]
+*.log
+*.tmp
+*.bak
+*.sqlite*
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+*.mp4
+*.mov
+*.webm
+.venv/
+.vscode/
+.idea/
+# The built-in map client in dist/vendor/maps/node_modules is a runtime asset.
+/node_modules/
+.runtime/
+# Local research notes, screenshots and scripts used for manuscripts
+/*_verification.json
+/verification_summary.json
+/tools/*
+!/tools/verify_*
+!/tools/build_scenery*.py
+!/tools/build_link_example.py
+!/tools/qa_*.mjs
+!/tools/run_qa.cmd
+!/tools/subset_ui_fonts.py
+!/tools/restore_layout.py
+/docs/*
+!/docs/*.md
+/docs/*189*.md
+!/docs/机型预设/
+!/docs/航线推导示例.py
+!/docs/多机观测共享示例.py
+/docs/测区工作台使用与验收.md
+/docs/磁源仿真平台重设计方案.md

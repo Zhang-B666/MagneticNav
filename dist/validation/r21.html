@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双机观测共享对照 · 航磁探测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf3f5;color:#122f40;font:15px/1.65 "Microsoft YaHei UI",sans-serif}
+header{background:#102534;color:#fff}header>div,main{max-width:1230px;margin:auto;padding:0 32px}
+header>div,.tools,.step,.scope,.routes,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header>div{min-height:60px}header b{display:flex;align-items:center;gap:10px;font-size:16px}header img{width:27px}a{color:#096451;text-underline-offset:4px}header a{color:#e6f6ff;text-decoration:none}
+main{padding-top:34px;padding-bottom:38px}.kicker,small{color:#516a78;font-size:13px}.kicker{letter-spacing:.06em}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,32px);letter-spacing:.01em;line-height:1.35;margin:7px 0 10px}h2{font-size:17px}p{color:#465e6d}.lead{max-width:910px}
+article{margin:25px 0 18px;display:grid;grid-template-columns:minmax(0,1.85fr) minmax(345px,1fr);border:1px solid #d4e2e7;background:white;border-radius:12px}
+section,aside{padding:24px 26px;min-width:0}aside{border-left:1px solid #dce6e9}button,a{touch-action:manipulation}button{border:1px solid #c9dade;background:white;font:inherit;font-size:14px;border-radius:6px;cursor:pointer;color:#234350;padding:4px 12px}
+button[aria-pressed=true],#play{background:#15485c;border-color:#15485c;color:white}button:hover{border-color:#0b806a}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2484b9;outline-offset:3px}
+.scope{gap:5px}.routes{font-size:13px;margin:14px 0 2px;justify-content:flex-start;gap:18px}.routes span:before{content:"";width:25px;border-top:3px solid currentColor;display:inline-block;vertical-align:middle;margin-right:8px}.routes .overlap:before{border-color:#597181}.a{color:#037866}.b{color:#b34b20}.routes .b:before{border-top-style:dashed}
+svg{display:block;width:100%;max-height:48vh;margin:6px auto 12px;overflow:visible}svg text,output,td,th,code{font-family:Consolas,"Microsoft YaHei UI",monospace;font-variant-numeric:tabular-nums}
+.step{flex-wrap:nowrap;gap:12px;border-top:1px solid #dce6e9;padding-top:15px}.step input{min-width:40px;flex:1;accent-color:#077966}.step output{white-space:nowrap;font-size:14px}.step button{min-width:64px}
+#jump{border:none;color:#0b6c60;font-size:13px;padding:0}#position{font-size:14px;margin:11px 0 0;color:#274654;min-height:24px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0 12px}td,th{text-align:right;font-weight:500;border-bottom:1px solid #e1eaed;padding:9px 1px}th:first-child,td:first-child{text-align:left;font-family:inherit}th{font-weight:700}
+tbody tr:last-child{background:#eef7f5}tbody tr:last-child td{font-weight:bold;padding:10px 6px}
+aside p{font-size:14px;margin:14px 0 0}aside h2:last-of-type{margin-top:22px}.finding{padding-left:14px;border-left:3px solid #05826a;font-weight:600;color:#183e46}
+footer{margin-top:22px;justify-content:flex-start;font-size:14px}details{border-top:1px solid #cbd9df;padding-top:14px;margin-top:22px;font-size:14px}summary{cursor:pointer;font-weight:bold}details p{margin:10px 0}code{overflow-wrap:anywhere;font-size:13px}
+@media(max-width:900px){article{grid-template-columns:1fr}aside{border:0;border-top:1px solid #dce6e9}main,header>div{padding-left:18px;padding-right:18px}section,aside{padding:18px}.step{gap:7px}.routes{gap:10px}svg{max-height:none}}
+@media(max-width:520px){svg text{font-size:21px}header b{font-size:14px}main{padding-top:20px}header>div{padding:10px 14px}section,aside{padding:15px}article{margin-top:16px}.step output,.routes{font-size:12px}.routes span:before{width:15px;margin-right:4px}.routes{gap:8px}.step button{min-width:50px;padding:4px 6px}.tools{gap:8px}.tools h2{font-size:15px}button{font-size:13px;padding:4px 9px}}
+</style><link rel="stylesheet" href="/mission/i18n/ui.css">
+<script type="module" src="/mission/i18n/ui.js"></script>
+</head>
+<body><header><div><b><img src="../mark.svg" alt="">航磁探测　/　试飞档案</b><a href="/?bench=1">返回主实验台 ↗</a><am-language></am-language></div></header>
+<main>
+<div class="kicker">Piz d’Err · 高山露头　 /　双机运动学　 /　R21</div>
+<h1>同伴的读数会改变下一段航线吗？</h1>
+<p class="lead">两架飞机沿各自分区向东飞行。保持测区、磁场、速度和算法相同，只改变通信范围内的丢包率。两种设置各飞一次，1 号机在第二段走出了不同的航迹。</p>
+<article>
+<section>
+<div class="tools"><h2>从起点出发的仿真航迹</h2><div class="scope" aria-label="选择飞机"><button aria-pressed="true" id="one">1 号机</button><button aria-pressed="false" id="two">2 号机</button></div></div>
+<div class="routes"><span class="a">0% 丢包</span><span class="b">100% 丢包</span><span class="overlap">重合部分</span></div>
+<svg viewBox="0 0 664 418" role="img" aria-label="横轴向东，纵轴向北。每个方格一米，显示两个丢包条件下同一架飞机的仿真位置。"><g id="grid"></g><g id="trails"></g></svg>
+<div class="step"><button id="play">回放</button><input id="cursor" type="range" min="0" max="121" value="121" aria-label="仿真步数"><output id="clock"></output></div>
+<p id="position" aria-live="off">正在读取归档航迹…</p><button id="jump">跳到 1 号机首次分开的时刻 ↗</button>
+</section>
+<aside><h2>飞行结束时的记录</h2>
+<table><thead><tr><th>双机合计</th><th class="a">丢包 0%</th><th class="b">丢包 100%</th></tr></thead><tbody id="counts"></tbody></table>
+<p id="explain"></p>
+<h2>如何理解这次转向</h2>
+<p class="finding" id="finding"></p>
+<p>示例算法在第二段朝已收到的同伴读数中磁异常绝对值最大的一侧偏移。没有收到同伴数据时，默认向南偏。2 号机两次都向南偏，因此其航迹重合。</p>
+<p>这里只验证模拟信息会进入规划决策。两次短程试飞无法确定哪种策略的探矿精度更高。</p></aside>
+</article>
+<small>图中坐标相对各机自己的起点，单位为米。细线标出完整归档航迹，粗线和圆点随所选仿真时刻更新。两架飞机的起点不同。</small>
+<footer><a href="r21-pair.zip" download>下载两次飞行的读数、轨迹、投递日志、配置与源码 ↓</a><a href="r21-pair.json" download>下载对照数据 ↓</a><a href="r20.html">查看其他地形试飞 ↗</a></footer>
+<details><summary>复现参数与数据来源</summary>
+<p>地形采用平台内置 FATDOM-DB_2024-0008 高山露头。磁体、磁场、飞行与读数均来自仿真。使用通用折叠四旋翼，目标速度每秒 2 米，净空 20 米，500 米内直传，单程延迟 100 毫秒（0.1 仿真秒），随机种子 42。第三方无线传播和物理飞控未参与这组运动学计算。</p>
+<p>一架飞机的一条有效读数发往另一架，算一次尝试。每架有四个模拟探头，同一时刻可以贡献多条读数。交付文件中的 trajectory.csv 和 trajectory_02.csv 对应 1 号机及 2 号机，第一行数据为第 0 步。observations.jsonl 每行是一个探头的一条模拟读数，按 aircraft 分机后从 1 开始计数，与投递日志里的机号和本机序号对应。communication.csv 的第一条记录为 1 号机的第 1 条读数，0 秒发出，预计 0.1 秒到达。在 0% 丢包组，实际 0.1 秒送达 2 号机。接收掩码 2 表示 2 号机这一位被置为 1。</p>
+<p id="ids"></p></details>
+</main>
+<script type="module">
+const get=id=>document.getElementById(id)
+const colors=['#037866','#c35523'],x=v=>76+v*84,y=v=>204-v*84
+const svg=(tag,attrs,text='')=>{
+ const node=document.createElementNS('http://www.w3.org/2000/svg',tag)
+ for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v)
+ node.textContent=text
+ return node
+}
+const grid=get('grid')
+for(let i=0;i<=6;i++){
+ grid.append(svg('line',{x1:x(i),x2:x(i),y1:y(2),y2:y(-2),stroke:'#dbe5e9'}),svg('text',{x:x(i),y:397,'text-anchor':'middle',fill:'#506675'},i))
+}
+for(let i=-2;i<=2;i++){
+ grid.append(svg('line',{x1:x(0),x2:x(6),y1:y(i),y2:y(i),stroke:i?'#dbe5e9':'#8ea7af'}),svg('text',{x:56,y:y(i)+5,'text-anchor':'end',fill:'#506675'},i))
+}
+grid.append(svg('text',{x:46,y:17,fill:'#516a78'},'北 ↑ 米'),svg('text',{x:594,y:397,fill:'#516a78'},'米 → 东'))
+async function render(){
+ const response=await fetch('r21-pair.json')
+ if(!response.ok)throw Error('读取失败')
+ const data=await response.json(),[a,b]=data.runs,slider=get('cursor')
+ const rows=[['原始读数（条）',r=>r.all],['尝试投递（次）',r=>r.communication.attempted],['送达（次）',r=>r.communication.delivered],['丢失（次）',r=>r.communication.lost],['在途（次）',r=>r.communication.pending],['1 号机可见（条）',r=>r.leader]]
+ for(const [title,fn] of rows){
+  const tr=get('counts').insertRow()
+  for(const v of [title,fn(a),fn(b)])tr.insertCell().textContent=v
+ }
+ get('explain').textContent='看第一行，每次双机共采集 '+a.all+' 条，每架各 '+a.communication.local_samples[0]+' 条。无随机丢包时，1 号机还收到了同伴的 '+a.communication.leader_received+' 条，共可见 '+a.leader+' 条。结束时仍有 '+a.communication.pending+' 次投递在途中。'
+ const north=(u,v)=>Math.abs(u[1]-v[1]).toFixed(3)
+ get('finding').textContent='1 号机先沿同一条线飞行，到第 '+data.first_difference+' 步开始分开，两次终点南北相距 '+north(a.tracks[0].at(-1),b.tracks[0].at(-1))+' 米。'
+ get('ids').textContent='归档编号 '+a.id+' / '+b.id
+ for(const [name,key] of [['场景版本','world'],['正演磁场','field_key'],['算法摘要','algorithm']]){
+  const p=document.createElement('p'),code=document.createElement('code')
+  code.textContent=data[key];p.append(name+'　',code);get('ids').after(p)
+ }
+ let plane=0,timer=null
+ slider.max=slider.value=a.steps
+ const draw=()=>{
+  const frame=Number(slider.value),g=get('trails')
+  g.replaceChildren()
+  const tracks=[a,b].map(r=>r.tracks[plane])
+  const [east,start]=tracks[0][0]
+  const coord=p=>[x(p[0]-east),y(p[1]-start)]
+  const path=(pts,attrs)=>g.append(svg('polyline',{points:pts.map(p=>coord(p).join(',')).join(' '),fill:'none','stroke-linecap':'round','stroke-linejoin':'round',...attrs}))
+  const offset=tracks[0].findIndex((p,i)=>p[0]!==tracks[1][i][0]||p[1]!==tracks[1][i][1])
+  const split=offset<0?a.steps:offset-1
+  const styles=[{stroke:colors[0]},{stroke:colors[1],'stroke-dasharray':'9 8'}]
+  for(const [i,pts] of tracks.entries()){
+   path(pts,{'stroke-width':3,...styles[i],opacity:.20})
+   if(frame>split)path(pts.slice(split,frame+1),{'stroke-width':5,...styles[i]})
+  }
+  path(tracks[0].slice(0,Math.min(split,frame)+1),{stroke:'#526c7c','stroke-width':5})
+  g.append(svg('text',{x:x(0),y:y(0)-16,fill:'#526c7c'},'起点'),svg('circle',{cx:x(0),cy:y(0),r:5,fill:'#526c7c'}))
+  for(const [i,pts] of tracks.entries()){
+   if(i&&frame<=split)continue
+   const [cx,cy]=coord(pts[frame])
+   g.append(svg('circle',{cx,cy,r:8,stroke:'white','stroke-width':3,fill:frame<=split?'#526c7c':colors[i]}))
+  }
+  get('clock').textContent=(frame*a.seconds/a.steps).toFixed(3)+' 秒 · '+frame+' 步'
+  get('position').textContent=(plane+1)+' 号机　'+(frame<=split?'此刻两条航迹重合。':'此刻南北相距 '+north(tracks[0][frame],tracks[1][frame])+' 米。')
+  get('one').setAttribute('aria-pressed',String(!plane));get('two').setAttribute('aria-pressed',String(!!plane))
+ }
+ const stop=()=>{clearInterval(timer);timer=null;get('play').textContent=Number(slider.value)===a.steps?'回放':'播放'}
+ slider.oninput=()=>{stop();draw()}
+ get('one').onclick=()=>{plane=0;draw()};get('two').onclick=()=>{plane=1;draw()}
+ get('jump').onclick=()=>{plane=0;slider.value=data.first_difference;stop();draw()}
+ get('play').onclick=()=>{
+  if(timer)return stop()
+  if(Number(slider.value)===a.steps)slider.value=0
+  get('play').textContent='暂停'
+  const start=performance.now(),first=Number(slider.value)
+  timer=setInterval(()=>{
+   slider.value=Math.min(a.steps,first+Math.floor((performance.now()-start)*a.steps/(1000*a.seconds)))
+   draw()
+   if(Number(slider.value)===a.steps)stop()
+  },25)
+ }
+ draw()
+}
+render().catch(()=>{get('position').textContent='归档数据暂时无法加载，请从本机工作台打开该页。'})
+</script></body></html>

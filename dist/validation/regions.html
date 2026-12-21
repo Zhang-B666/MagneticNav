@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三维测区对照 · 航磁探测</title>
+<link rel="stylesheet" href="validation.css">
+<script type="importmap">{"imports":{"three":"/vendor/three.module.js"}}</script>
+<body id="regions">
+<div class="row"><a href="./" id="back">‹ 苏黎世试飞回放</a><a href="/?bench=1">打开主实验台 ›</a></div>
+<header id="sceneHeader">
+<h1>三维测区对照</h1>
+<nav id="tabs" aria-label="查看归档测区">
+<button data-file="alps">瑞士 · 山林</button>
+<button data-file="lake">奥地利 · 湖岸</button>
+<button data-file="nyc">纽约 · 城区</button>
+</nav>
+</header>
+<div id="world"><canvas id="terrain" aria-label="可旋转三维测区"></canvas>
+<div id="cam"><button id="home">全景</button><button id="over">俯视</button><button id="iso" aria-pressed="false">等高线</button></div>
+</div>
+<div class="row" id="detail"><strong id="quality" role="status"></strong><small>拖动旋转　滚轮缩放　右键平移</small></div>
+<p id="readout"></p>
+<small id="help">三份测区用同一套生成器离线重建。切到「碰撞上界」检查规划时需要越过的高度，切到「地质面」查看正演所用的地形。地物数量按模型计，未逐个实地核对。测区仅供查看，切换不会修改实验数据。</small>
+<script type="module">
+import {inspect3d} from '/mission/inspect3d.js'
+import {grid} from '/mission/resources.js'
+import {readPack,siteFrom} from './pack.js'
+const $=id=>document.getElementById(id)
+const view=inspect3d($('terrain')),buttons=[...document.querySelectorAll('[data-file]')]
+$('home').onclick=()=>view.reset()
+$('over').onclick=()=>view.reset(true)
+$('iso').onclick=()=>{
+ const on=$('iso').getAttribute('aria-pressed')!=='true'
+ $('iso').setAttribute('aria-pressed',on);view.contour(on)
+}
+async function show(button){
+ for(const b of buttons)b.disabled=true
+ $('world').setAttribute('aria-busy','true')
+ $('readout').textContent=''
+ $('quality').textContent='正在载入 '+button.textContent
+ try{
+  const a=siteFrom(await readPack(button.dataset.file+'.bin'))
+  const {scene:d,manifest:m}=a,q=d.quality,trees=q.treeSources
+  const g=grid(a)
+  await view.landscape(g,{ore_bodies:[]})
+  $('iso').setAttribute('aria-pressed','false')
+  for(const b of buttons)b.setAttribute('aria-pressed',String(b===button))
+  const size=Math.round(g.dx)+' × '+Math.round(g.dy)+' 米'
+  const treeSource=trees.cloud?'依据植被回波推算 '+trees.cloud+' 个树冠，树形为近似模型。':
+   '地图标注 '+(trees.osm||0)+' 个树位，按林地范围推演 '+(trees.landcover||0)+' 个。'
+  $('quality').textContent=button.textContent+'　·　'+size+'　·　显示网格 '+d.shape[1]+' × '+d.shape[0]+'　·　场景 '+d.revision.slice(0,10)
+  $('readout').textContent=m.credit+'　'+treeSource+(q.ground==='surface_proxy'?'源高程间距约 '+m.source_step_m+' 米，地表代替裸地，楼高和林下地形有不确定性。':'高程工作网格 '+g.x.length+' × '+g.y.length+'，林下缺测区经插值处理。')
+ }catch(error){$('quality').textContent='加载失败 · '+error.message}
+ finally{
+  $('world').removeAttribute('aria-busy')
+  for(const b of buttons)b.disabled=false
+ }
+}
+for(const b of buttons)b.onclick=()=>show(b)
+show(buttons[0])
+</script>
+</body></html>

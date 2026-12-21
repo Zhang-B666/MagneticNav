@@ -1,0 +1,40 @@
+schema_version: 1
+model:
+  id: wasatch_flat_basement_demo
+  name: 山地三层围岩与水平基底
+  base_depth_m: 120.0
+  measured_properties: false
+  provenance: Original local synthetic host properties; final basement extended to
+    a horizontal lower boundary; display palette adjusted
+  base_mode: flat
+layers:
+- id: weathered_cover
+  name: 风化覆盖层
+  top_depth_m: 0.0
+  bottom_depth_m: 12.0
+  susceptibility_si: 0.00015
+  remanent_magnetization_enu_am:
+  - 0.0
+  - 0.0
+  - 0.0
+  color: '#c5ac7d'
+- id: weak_host_rock
+  name: 浅部弱磁围岩
+  top_depth_m: 12.0
+  bottom_depth_m: 60.0
+  susceptibility_si: 0.00045
+  remanent_magnetization_enu_am:
+  - 0.0
+  - 0.0
+  - 0.0
+  color: '#9b8876'
+- id: deep_basement
+  name: 深部基底岩层
+  top_depth_m: 60.0
+  bottom_depth_m: 120.0
+  susceptibility_si: 0.0012
+  remanent_magnetization_enu_am:
+  - 0.0
+  - 0.0
+  - 0.0
+  color: '#626b73'

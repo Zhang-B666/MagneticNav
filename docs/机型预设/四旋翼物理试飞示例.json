@@ -1,0 +1,31 @@
+{
+  "schema": "aeromag.vehicle/3",
+  "name": "四旋翼试飞 · 1.2 千克刚性载荷（估算）",
+  "dimensions_m": [0.81, 0.67, 0.43],
+  "rotor_span_m": 0.895,
+  "color": "#72cbce",
+  "assembly": {
+    "frame": "m350",
+    "prop": "2112",
+    "instrument": "magarrow",
+    "mount": "belly",
+    "body_kg": 6.47,
+    "payload_kg": 1.2,
+    "extra_kg": 0,
+    "offset": [0, 0, -0.42],
+    "size": 0.5334,
+    "hz": 5,
+    "sigma": 0.27
+  },
+  "dynamics": {
+    "mode": "rigid_quad_v1",
+    "accept_estimates": true,
+    "max_thrust_n": 40,
+    "max_rpm": 6500,
+    "spinup_s": 0.15,
+    "torque_arm_m": 0.025,
+    "payload_center_m": [0, 0, -0.42],
+    "wind_mps": [0, 0, 0],
+    "drag_area": 0.05
+  }
+}

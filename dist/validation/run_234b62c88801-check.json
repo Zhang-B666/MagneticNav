@@ -1,0 +1,64 @@
+{
+  "id": "run_234b62c88801",
+  "kind": "kinematic",
+  "lines": 3,
+  "state": "COMPLETED",
+  "time": 212.85,
+  "total": 8516,
+  "accepted": 8516,
+  "n": 414,
+  "grid": 9216,
+  "box": [
+    -205.0,
+    -205.0,
+    205.0,
+    205.0
+  ],
+  "nx": 96,
+  "ny": 96,
+  "revision": "f3e42c2742",
+  "field": "0eccc036",
+  "guard": {
+    "revision": "f3e42c274241ebc8c2c19cc45b639e54fe5486662b68025ab7f12f1ab987d066",
+    "counts": {
+      "trees": 94,
+      "buildings": 483,
+      "bridges": 19
+    },
+    "body_radius_m": 0.545,
+    "minimum_clearance_m": 35.40838145160441,
+    "segments": 8514,
+    "event": null
+  },
+  "max_grid_error": 4.996333716755785e-07,
+  "first": [
+    0.0,
+    -90.0,
+    -90.0,
+    89.98822021484375,
+    4.998111881039222,
+    50003.46828857781
+  ],
+  "height": 109.988,
+  "heightRange": [
+    89.988,
+    90.488
+  ],
+  "ax": [
+    41,
+    41,
+    18
+  ],
+  "check": {
+    "height_above_surface": 20,
+    "max_abs_nt": 1.0477714063526946,
+    "mean_abs_nt": 0.046286328960850366,
+    "n": 25,
+    "near_ore": {
+      "max_abs_nt": 3.299614488831139,
+      "mean_abs_nt": 1.3017022982399795,
+      "n": 5
+    }
+  },
+  "meanResidual": 0.07912264377454653
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>航磁探测 · 只读复盘</title>
+<style>
+*{box-sizing:border-box}body{background:#0b171e;color:#f2f6f7;font:15px/1.7 "Microsoft YaHei UI",sans-serif;margin:auto;padding:4vw;max-width:1100px}
+h1{margin:8px 0 26px;font-size:24px;overflow-wrap:anywhere}small,p{color:#aac4cc}b,h2{color:#63dfc7}section{display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;align-items:center}canvas{width:100%;border:1px solid #36505c;border-radius:8px}
+select{background:#1b343f;color:white;padding:8px;border-radius:6px;font:inherit}input{width:100%;accent-color:#ffc160}strong{font:24px Consolas;color:#ffc160}hr{border:0;border-top:1px solid #36505c}#key{height:6px;background:linear-gradient(90deg,#3d72d1,#081d2c 26%,#0d9ea0 44%,#75debc 57%,#ff5b24 70%,#ffd031 87%,#ffffe4)}@media(max-width:720px){section{display:block}h1{font-size:18px;margin:4px}h2{font-size:16px}small{overflow-wrap:anywhere}}
+</style>
+<b>航磁探测　/　快速测线 · 离线存档</b>
+<h1 id="name"></h1>
+<section><div><canvas id="map" width="810" height="810"></canvas><div id="key"></div><small>负异常　　相对垂向异常 · 北向上，东向右　　正异常</small></div>
+<div><select id="scope" aria-label="查看对象"><option value="-1">任务图</option></select>
+<p id="config"></p><strong id="time"></strong>
+<input type="range" min="0" id="seek" aria-label="查看秒数">
+<h2 id="groups"></h2><hr><div id="matched"></div><p id="detail"></p>
+<small>白圈为所选图中的峰。偏差只计算已配对峰到模拟矿体中心的水平距离，不设合格距离。深色不能证明没有异常。</small></div></section>
+<p id="id"></p>
+<script type="application/json" id="run">/*RUN_DATA*/</script>
+<script>
+const $=id=>document.getElementById(id),r=JSON.parse($('run').textContent),g=$('map').getContext('2d')
+$('name').textContent=r.name
+$('id').textContent=r.id+' · '+r.state+' · '+r.manifest.build
+$('config').textContent='名义高度 '+r.config.height+' 米 · '+(r.mode==='solo'?'单机测线':r.config.radio?'三机 · 开通信':'三机 · 关通信')
+$('seek').max=r.last;$('seek').value=Math.min(85,r.last)
+if(r.mode==='team')for(let i=0;i<3;i++)$('scope').add(new Option('0'+(i+1)+' 号机',i))
+$('scope').add(new Option('模拟参考场',-2))
+const colors=[[-.35,61,114,209],[0,8,29,44],[.25,13,158,160],[.42,117,222,188],[.59,255,91,36],[.82,255,208,49],[1,255,255,228]]
+function render(){
+ const t=+$('seek').value,i=+$('scope').value,f=r.frames[t],m=i===-2?r.reference:i<0?f:f.maps[i],sc=m.score
+ const a=new Float32Array(Uint8Array.from(atob(m.field),c=>c.charCodeAt(0)).buffer)
+ for(let k=0;k<a.length;k++){
+   const v=Math.max(-.35,Math.min(1,a[k]))
+   let j=1
+   while(v>colors[j][0])j++
+   const l=colors[j-1],h=colors[j],x=(v-l[0])/(h[0]-l[0])
+   g.fillStyle='rgb('+[1,2,3].map(n=>Math.round(l[n]+(h[n]-l[n])*x)).join(',')+')'
+   g.fillRect(k%81*10,(80-Math.floor(k/81))*10,10,10)
+ }
+ g.strokeStyle='white';g.lineWidth=3
+ for(const k of m.peaks){g.beginPath();g.arc(k%81*10+5,(80-Math.floor(k/81))*10+5,11,0,Math.PI*2);g.stroke()}
+ $('time').textContent=t+' / '+r.last+' 秒'
+ const own=Math.min(t,120)+1
+ $('groups').textContent=i===-2?'模拟参考场 · 不评分':i<0?'累计采集 '+own*f.planes.length+' 组':'自采 '+own+' 组 + 外来 '+(f.inputs[i].length-own)+' 组'
+ $('matched').textContent=sc?'配对 '+sc.count+' / '+sc.sources+' · 平均偏差 '+(sc.mean==null?'—':sc.mean.toFixed(2)+' 米'):''
+ $('detail').textContent=sc?sc.pairs.map(pair=>'M'+(pair.i+1)+'　'+pair.error.toFixed(2)+' 米').join('　'):''
+}
+$('scope').onchange=$('seek').oninput=render
+render()
+</script></html>

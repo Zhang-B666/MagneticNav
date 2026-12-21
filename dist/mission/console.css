@@ -1,0 +1,390 @@
+/* The map and the instrument pane share one bright working surface. */
+@font-face{font-family:"Inter UI";src:url(../vendor/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Noto Sans SC UI";src:url(../vendor/fonts/noto-sans-sc-ui.woff2) format("woff2");font-weight:400 700;font-display:swap}
+body.customBench{
+ --font:"Inter UI","Noto Sans SC UI","Microsoft YaHei UI","PingFang SC",sans-serif;
+ --ink:#192431;--secondary:#5d6979;--key:#2856cf;--border:#dfe4eb;
+ --paper:#fff;--tint:#edf3ff;--w:clamp(352px,27vw,412px);--gutter:clamp(18px,1.65vw,25px);
+ font:430 13.5px/1.5 var(--font);font-variant-numeric:tabular-nums;
+}
+.customBench :is(header,main,footer,#toggleSide){
+ color-scheme:light;--accent:var(--key);--accent-soft:var(--tint);--bg:#f5f7fa;--panel:#fff;--surface:#f5f7fa;
+ --raised:#edf1f6;--input:#fff;--line:var(--border);--line-strong:#cdd4de;--text:var(--ink);
+ --sub:var(--secondary);--muted:#687585;--mint:var(--key);--gold:#b65714;--ok:#157557;
+ color:var(--ink);
+}
+.customBench .deskIcon{flex:none;width:19px;height:19px;display:block}
+.customBench .i-caret,.customBench .i-next{width:15px;height:15px}
+.customBench :is(header,footer,#stage) :is(a,button):hover:not(:disabled){color:var(--key);background:#f0f4fa}
+.customBench :is(header,main,footer) :focus-visible{outline:2px solid #466fcf;outline-offset:1px}
+.customBench :is(header,main,footer) button{letter-spacing:0;box-shadow:none}
+.customBench>header{
+ height:62px;min-height:62px;background:#fff;border:0;border-bottom:1px solid var(--border);
+ padding:0 22px;gap:5px;justify-content:flex-start;box-shadow:none;overflow:visible;
+}
+.customBench .signature{display:flex;align-items:center;gap:9px;flex:none;font-size:19px;font-weight:700;letter-spacing:-.55px;color:#142846}
+.customBench .signature svg{width:38px;height:34px}
+.customBench header a.signature:hover{background:transparent}
+.customBench .signature:after{content:"";width:1px;height:22px;background:var(--border);margin:0 11px}
+.customBench header nav{display:flex;align-items:center;gap:5px;margin-left:auto}
+.customBench header :is(button,#experiments,#fresh,#logs,#more,#singleMode,#quickMode){
+ display:flex;align-items:center;flex:none;gap:7px;border:0;margin:0;height:36px;
+ padding:0 11px;border-radius:7px;line-height:1;font-size:13.5px;font-weight:500;color:#334156;background:none;
+}
+.customBench header #experiments{gap:6px;color:var(--secondary);padding-inline:7px}
+.customBench header #singleMode{flex:0 1 auto;min-width:0;padding-inline:6px;font-size:15px;font-weight:620}
+.customBench #title{max-width:min(18vw,320px);color:var(--ink);overflow:hidden;text-overflow:ellipsis}
+.customBench header #singleMode svg{color:#768396;width:15px}
+.customBench #state{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--secondary);white-space:nowrap}
+.customBench #state:before{content:"";width:6px;height:6px;background:#99a3b3;border-radius:50%}
+.customBench #state[data-phase=RUNNING]:before{background:#138359}
+.customBench #state:is([data-phase=FAILED],[data-phase=INTERRUPTED]):before{background:#c9492f}
+.customBench header #fresh{background:var(--tint);color:var(--key);font-weight:570;margin-left:6px;padding-inline:14px}
+.customBench header #fresh:hover:not(:disabled){color:#1842b0;background:#dce7ff}
+.customBench #fresh svg{stroke-width:2}
+.customBench header nav button:hover:not(:disabled),.customBench header :is(#experiments,#singleMode,#logs,#more,#quickMode):hover:not(:disabled){color:var(--key);background:#f3f6fc}
+
+/* Map furniture is anchored to the viewport, independent of pan and heading. */
+.customBench #stage{
+ --lift:0 1px 4px #0d21382e,0 5px 15px #14284014;
+ --edge:18px;background:#d8e1e8;
+}
+.customBench #stage #benchCanvas{background:linear-gradient(#b9cbdc,#e6edf1);display:block}
+.customBench #stage[data-eye-mode=scene] #benchCanvas.groundHorizon,.inspectBox #inspectCanvas.groundHorizon{background:linear-gradient(175deg,#88acc7,#d7e3e8 41%,#bdced1 63%,#8ca8ae)}
+.customBench #stage[data-eye-mode=ore] #benchCanvas,.customBench #stage[data-eye-mode=layers] #benchCanvas,.customBench #stage[data-eye-mode=slice] #benchCanvas,.customBench #stage[data-eye-mode=surface] #benchCanvas{background:#1e2b3b}
+.customBench #stage #hud{position:absolute;inset:0;width:100%;height:100%}
+.customBench #stage :is(button,select){font-size:13px;font-weight:505;border:0;color:#243449;gap:7px;border-radius:6px}
+.customBench #stage :is(.location button,#trackPlane,#mapTools>div,#cameraDock,#exit,#options,#reset),.customBench #toggleSide{
+ background:white;box-shadow:var(--lift);border:0;border-radius:9px;backdrop-filter:none;
+}
+.customBench .location{position:absolute;display:flex;gap:8px;left:var(--edge);top:var(--edge);max-width:calc(100% - 105px);align-items:center}
+.customBench #stage #siteName{height:40px;min-width:0;max-width:380px;padding:0 13px;gap:9px;line-height:1.2}
+.customBench #siteName span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.customBench #siteName .i-pin{color:var(--key)}
+.customBench #stage #trackPlane{height:40px;line-height:1.2;flex:none;margin:0;padding:0 9px;appearance:auto}
+.customBench #mapTools{position:absolute;top:var(--edge);right:var(--edge);display:grid;justify-items:center;gap:13px}
+.customBench #mapTools span{display:none}
+.customBench #stage #mapTools>div{padding:2px}
+.customBench #stage #mapTools button,.customBench #stage #exit{width:38px;height:38px;padding:0}
+.customBench #mapTools button+button{position:relative}
+.customBench #mapTools button+button:before{position:absolute;content:"";height:1px;top:0;left:7px;right:7px;background:var(--border)}
+.customBench #stage #mapTools #reset{border-radius:50%;width:50px;height:50px}
+.customBench #reset svg{width:100%;height:100%}
+.customBench #mapTools :is(#plus,#minus) svg{width:22px;height:22px}
+.customBench #stage #layers:is(.lit,[aria-expanded=true]){color:var(--key);background:var(--tint)}
+.customBench #stage #options{transform:none;position:absolute;top:100px;left:auto;right:calc(var(--edge) + 62px);max-height:calc(100% - 122px);width:min(235px,100% - 98px);padding:16px}
+.customBench #options strong{font-size:14px;letter-spacing:0}
+.customBench #options :is(label,strong){color:var(--ink)}
+.customBench #options label:has(:disabled){color:#858e9c}
+.customBench #stage #options button{background:var(--tint);color:var(--key);margin:8px 0;white-space:normal}
+.customBench #stage #cameraDock{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:3px;padding:5px;width:max-content;max-width:calc(100% - 20px);z-index:1}
+.customBench #stage #cameraDock button{height:37px;padding:0 13px;position:relative;gap:7px}
+.customBench #stage #cameraDock button[aria-pressed=true]{color:var(--key);background:#e8efff;font-weight:610}
+.customBench #stage #cameraDock #paths{margin-left:9px}
+.customBench #cameraDock #paths:before{position:absolute;content:"";left:-7px;top:8px;bottom:8px;width:1px;background:#d4dbe5}
+.customBench #stage #statusLine{display:flex;inset:auto 0 0;gap:12px;min-height:24px;background:#10203391;line-height:1.4;font-size:11px;font-weight:430;color:#fff;text-shadow:none;padding:4px 15px}
+.customBench #stage #statusLine [data-map-credit]{color:inherit;text-shadow:none}
+.customBench #stage #statusLine a:hover{color:white;background:#0003}
+.customBench #stage #note{flex:none;max-width:40%;text-align:right;margin-left:auto}
+.customBench #stage #load{background:#f5f7fa;color:var(--secondary)}
+.customBench #stage #load strong{display:flex;justify-content:center;align-items:center;gap:9px;color:var(--ink);font-size:22px}
+#inspectNav :is(#modelPlus,#modelMinus){font:17px/1 var(--font);min-width:30px;padding:4px 6px}
+
+/* Instrument pane: aircraft, vertical profile, live readings and inputs. */
+.customBench #drawer{border-left:1px solid #d8e0e7;background:white}
+.customBench #tabs{height:54px;gap:0;padding:0 7px}
+.customBench #tabs button{font-size:14px;letter-spacing:0;font-weight:490;white-space:nowrap}
+.customBench #tabs button.on,.customBench #tabs button:hover{color:var(--key)}
+.customBench #tabs button.on{font-weight:630}
+.customBench #tabs .on:after{inset:auto 16% -1px;height:3px}
+#drawer #benchPanel{padding:15px var(--gutter) 18px;flex:1;scrollbar-color:#ccd4df transparent}
+#drawer #benchPanel[data-panel=monitor]{padding-top:0}
+#drawer .readGroup{padding:16px 0;border-bottom:1px solid var(--border)}
+#drawer .readGroup:last-child{border:none;padding-bottom:0}
+#drawer .readGroup.flightDetails{padding:8px 0 0}
+#drawer .benchPanel h3{font-size:15px;font-weight:640;letter-spacing:0;color:var(--ink);margin:15px 0 10px}
+#drawer .benchPanel .secHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+#drawer .secHead h3{margin:0;white-space:nowrap}
+#drawer .secHead small{font-size:12.5px;color:var(--secondary)}
+#drawer .benchPanel [data-pick]{padding:0 5px;gap:9px;background:none;box-shadow:none;border:none;margin:0 -5px;width:calc(100% + 10px);border-radius:7px;color:var(--ink);text-align:left;min-width:0}
+#drawer .benchPanel [data-pick]:hover{background:#f5f8fc;color:var(--key)}
+#drawer .benchPanel [data-pick] .deskIcon{width:18px;height:18px;flex:none;background:none;padding:0;color:#647590;border:0;margin:0}
+#drawer .benchPanel [data-pick] .i-next{width:15px;height:15px;margin-left:auto;color:#738094}
+#drawer #benchPanel .aircraftRow{display:flex;align-items:center;gap:12px;min-height:95px;justify-content:flex-start;white-space:normal}
+#drawer #portrait{display:grid;place-items:center;width:38%;max-width:138px;flex:none;mix-blend-mode:multiply}
+#drawer #portrait canvas{width:100%;height:auto}
+#drawer #portrait .deskIcon{width:50px;height:50px}
+#drawer .aircraftTitle{display:flex;flex-direction:column;gap:6px;min-width:0}
+#drawer .aircraftTitle>span{display:flex;flex-wrap:wrap;gap:4px;font-size:12.2px;color:var(--secondary);align-items:center}
+#drawer #statusTag:before{content:"·";margin-right:4px}
+#drawer .aircraftTitle strong{font-size:clamp(17px,1.35vw,20px);font-weight:655;line-height:1.32;letter-spacing:-.45px;overflow-wrap:anywhere}
+#drawer #sectionRead{margin:6px 0 0}
+#drawer .profileRead{position:relative}
+#drawer .sectionPlot{cursor:crosshair;touch-action:pan-y}
+#drawer .profileValue{pointer-events:none;position:absolute;bottom:24px;white-space:pre-line;background:#1c2b41f5;color:white;line-height:1.65;font-size:11.5px;border-radius:5px;padding:6px 10px}
+#drawer #statusTag{color:var(--secondary);font-weight:460}
+#drawer .flightValues{display:grid;grid-template-columns:1fr 1fr auto;align-items:start;gap:5px;margin:0 0 22px}
+#drawer .flightValues>div{display:grid;gap:5px}
+#drawer .flightValues span{font-size:12.5px;color:var(--secondary)}
+#drawer .flightValues strong{font-size:clamp(21px,1.7vw,26px);line-height:1.2;letter-spacing:-.8px;font-weight:590;font-variant-numeric:tabular-nums}
+#drawer .flightValues strong.below{color:#b83e1e}
+#drawer .flightValues small{font-size:13px;font-weight:460;letter-spacing:0;color:var(--secondary);margin-left:4px}
+#drawer .sliceLegend{display:flex;align-items:center;gap:13px;color:var(--secondary);font-size:11.5px}
+#drawer .sliceLegend span:first-child{margin-right:auto;font-weight:565;font-size:13px;color:#344055}
+#drawer .sliceLegend span+span:before{content:"";display:inline-block;width:13px;height:2px;border-radius:1px;background:#3365d8;vertical-align:middle;margin-right:5px}
+#drawer .sliceLegend span:last-child:before{background:#8693a5}
+#drawer .sectionPlot{display:block;width:100%;height:auto;margin:5px 0 4px;overflow:visible}
+#drawer .extraFlight summary{cursor:pointer;font-size:13px;color:#334156;display:flex;gap:6px;align-items:center;font-weight:535;min-height:44px}
+#drawer .extraFlight[open] .deskIcon{transform:rotate(180deg)}
+#drawer #positionHint{color:var(--secondary);font-size:12px;font-weight:430;margin-left:auto}
+#drawer #flightRead{padding-bottom:12px}
+#drawer .benchPanel .data{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13.5px;min-height:29px;padding:4px 0;background:none;border:none;line-height:1.55}
+#drawer .benchPanel .data span{color:var(--secondary);font-size:13px}
+#drawer .benchPanel .data b{font-weight:515;color:var(--ink)}
+#drawer #contactAlert{color:#af3c22;white-space:normal}
+#drawer .fieldState{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:480;height:auto;padding:3px 0;width:auto;margin:0;border:0;background:none;box-shadow:none;white-space:normal;color:var(--key)}
+#drawer .fieldState .stateDot{display:block;width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:none}
+#drawer .fieldState.is-ready{color:#11745d}
+#drawer .fieldState.is-error{color:#ad4129}
+#drawer .fieldState:hover{text-decoration:underline}
+#drawer .fieldState .i-next{color:inherit;width:13px;height:13px}
+#drawer .assetStack{display:grid;gap:0;grid-template-columns:minmax(0,1fr)}
+#drawer .assetStack [data-pick]{display:flex;align-items:center;justify-content:flex-start;min-height:38px;padding-block:6px}
+#drawer .assetStack [data-pick] small{margin:0;flex:none;color:var(--secondary);font-size:13px}
+#drawer .assetStack [data-pick] em{font-size:13px;color:inherit;font-weight:495;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:auto}
+#drawer .benchPanel .assetStack .i-next{margin-left:0}
+#drawer .physicsBadge{border:none;background:none;border-radius:0;margin:7px 0 0;padding:0}
+#drawer .physicsBadge summary,#drawer .physicsBadge summary svg{color:var(--secondary);font-size:12px}
+#drawer .physicsBadge summary{display:flex;align-items:center;cursor:pointer;white-space:normal;gap:7px;line-height:1.6}
+#drawer .physicsBadge summary:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 5px 3px auto;flex:none}
+#drawer .physicsBadge[open] summary:after{transform:rotate(225deg)}
+#drawer .physicsBadge p{font-size:12px;color:var(--secondary)}
+#drawer .benchPanel :is(label,summary,p,small){overflow-wrap:anywhere}
+#drawer .benchPanel label{font-size:13px}
+#drawer .benchPanel fieldset>h3{border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
+#drawer :is(select,input:not([type=checkbox],[type=range],[type=color])){font-size:13.5px;border-radius:6px;color:var(--ink);height:36px}
+#drawer :is(option,select:hover:not(:disabled)){background-color:#fff;color:var(--ink)}
+#drawer :is(select,input):hover:not(:disabled){border-color:var(--accent)}
+#drawer .benchPanel :is(button:not([data-pick],.fieldState),a){color:#304568;box-shadow:none;white-space:normal;min-height:32px;height:auto}
+#drawer .benchPanel button:not([data-pick],.fieldState):not(:disabled):hover{color:var(--key);background:var(--tint)}
+#drawer .benchPanel button[aria-pressed=true]{background:var(--tint);color:var(--key);border-color:#bccdf4}
+#drawer .benchPanel .fieldActions button{padding:5px;min-width:84px}
+#drawer .fieldCard,#drawer .magEdit{padding:0;border:0;background:none;border-radius:0}
+#drawer .fieldTitle,#drawer .fieldRange span,#drawer .magEdit summary,#drawer .surveyNotes summary{color:var(--ink)}
+#drawer .fieldTitle{font-size:14px;min-height:34px}
+#drawer .fieldTitle small{text-align:right}
+#drawer :is(.magEdit,.surveyNotes) summary{cursor:pointer;border-top:1px solid var(--line);padding:12px 0;margin-top:15px}
+#drawer .precompute,#drawer .fieldRange,#drawer .fieldCard output,#drawer .surveyNotes p{color:var(--sub);font-size:12.5px}
+#drawer .fieldSwitch button[aria-pressed=true]{color:var(--key)!important}
+#drawer .fieldSwitch,#drawer .fieldSwitch button,#drawer .fieldImage{border-radius:6px}
+#drawer :is(.fieldError,.assetWarning,#restoredSurvey,#clearanceWarning:not(:empty)){color:#8b351b;background:#fff3e9;border-color:#ecc7a5;white-space:normal;overflow-wrap:anywhere}
+#drawer .fieldError button{color:#8b351b}
+#drawer #fleetRead .flySelect{border:none;color:var(--ink);border-radius:5px;background:none;padding:6px 10px;font-size:13px}
+#drawer .flySelect span:first-child:before{content:"";display:inline-block;vertical-align:1px;width:8px;height:8px;border-radius:50%;background:var(--craft);margin-right:8px;box-shadow:inset 0 0 0 1px #25395320}
+#drawer #fleetRead .flySelect[aria-pressed=true]{background:var(--tint);box-shadow:inset 0 0 0 1px #93b1f8}
+#drawer #fleetLink a{color:var(--key)}
+#drawer #fleetLink a:hover{text-decoration:underline}
+#drawer #benchPanel .fieldImage .fieldHover{color:white}
+#drawer .surveyNotes{border:0;margin:0;padding:0}
+#drawer .benchPanel :is(.fieldError,.assetWarning) :is(p,b){color:inherit}
+#drawer .fieldRange span{font-size:12px}
+
+/* Bottom command strip keeps the primary action directly under the pane. */
+.customBench #controls{height:67px;flex-wrap:nowrap;gap:16px;padding:0 0 0 22px}
+.customBench #controls .runClock{display:flex;align-items:center;gap:9px}
+.customBench #controls #time{padding:0;border:0;color:#203044;font:565 17px/1 var(--font);font-variant-numeric:tabular-nums}
+.customBench #controls .runType{font-size:13px;border-left:1px solid var(--border);padding-left:16px}
+.customBench #controls .runActions{display:flex;gap:10px;align-items:center;justify-content:flex-end;flex:none;width:var(--w);padding:0 var(--gutter)}
+.customBench #controls :is(button,a){font-size:13.5px;border-radius:7px;height:40px;padding:0 13px;gap:7px}
+.customBench #controls #start{flex:1;color:white;background:var(--key);border:0;font-size:14px;font-weight:565;min-width:0}
+.customBench #controls #start:not(:disabled):hover{background:#1944ae}
+.customBench #controls #start svg{width:16px;height:16px}
+.customBench #controls #configOut,.customBench #controls #report{display:flex;align-items:center;border:1px solid #ccd4df;background:white;color:#344257}
+.customBench #controls :is(#configOut,#report):hover{color:var(--key);background:var(--tint)}
+.customBench #controls #stop{color:#ae3420;background:#fff5f2}
+.customBench .runActions:has(:is(#report,#stop):not([hidden])) #configOut span{display:none}
+.customBench #stage #surfaceLegend{bottom:100px;color:var(--ink);background:white;border:0;border-radius:7px}
+.customBench #toggleSide{color:#25344b;box-shadow:0 1px 5px #1b283846}
+
+@media(max-width:1090px){
+ .customBench>header{padding:0 15px;gap:2px}
+ .customBench header :is(#fresh,#logs,#more,#quickMode){padding:0 9px;gap:5px}
+ .customBench header nav{gap:1px}
+ .customBench .signature:after{margin:0 4px}
+ .customBench #controls{padding-left:17px;gap:13px}
+ .customBench #controls .runType{padding-left:13px}
+}
+@media(max-width:945px){
+ .customBench header nav :is(#quickMode,#logs,#more) span{display:none}
+ .customBench header :is(#logs,#quickMode,#more){padding:0 10px}
+}
+@container (max-width:740px){
+ .customBench #stage #cameraDock button{padding:0 9px;gap:5px}
+ .customBench #stage #cameraDock button svg{height:17px;width:17px}
+}
+@container (max-width:565px){
+ .customBench #stage #cameraDock button{width:42px;height:38px}
+ .customBench #stage #cameraDock button span{display:none}
+ .customBench #stage #cameraDock button svg{height:21px;width:21px}
+ .customBench #stage #statusLine #note{display:none}
+ .customBench #stage #cameraDock{bottom:49px}
+}
+@media(min-height:816px) and (max-height:950px){
+ #drawer .readGroup{padding-block:12px}
+ #drawer .readGroup.flightDetails{padding-top:4px}
+ #drawer #benchPanel .aircraftRow{min-height:90px}
+ #drawer .sectionPlot{margin-bottom:0}
+ #drawer .flightValues{margin-bottom:18px}
+ #drawer .extraFlight summary{min-height:39px}
+ #drawer .benchPanel .data{min-height:27px;padding:3px 0}
+ #drawer .assetStack [data-pick]{min-height:35px}
+ #drawer #benchPanel{padding-bottom:12px}
+}
+@media(max-height:815px){
+ .customBench>header{height:54px;min-height:54px}
+ .customBench #tabs{height:47px}
+ .customBench #controls{height:59px}
+ #drawer .readGroup{padding:12px 0}
+ #drawer #benchPanel .aircraftRow{min-height:76px}
+ #drawer .flightValues{margin-bottom:14px}
+ #drawer .benchPanel .data{min-height:26px;padding:2px 0}
+ #drawer .sectionPlot{max-height:98px}
+ #drawer .extraFlight summary{min-height:36px}
+ #drawer .assetStack [data-pick]{min-height:32px}
+}
+@media(max-width:820px),(max-height:570px){
+ .customBench #drawer{width:min(365px,calc(100vw - 40px));box-shadow:-4px 0 20px #14252530}
+ .customBench #controls{height:58px;padding-inline:12px;gap:10px}
+ .customBench #controls .runActions{width:auto;padding:0;gap:6px;margin-left:auto}
+ .customBench #toggleSide{bottom:194px;right:15px;padding:8px}
+ .customBench.showPanel #toggleSide{bottom:133px;left:3px;right:auto;padding:10px 6px}
+ .customBench #stage{--edge:12px}
+ .customBench #stage #mapTools{gap:9px}
+ .customBench #stage #mapTools #reset{width:45px;height:45px}
+ .customBench #stage #mapTools button{width:35px;height:35px}
+ .customBench #stage #options{top:58px;max-height:calc(100% - 76px)}
+}
+@media(max-width:730px){
+ .customBench>header{height:54px;min-height:54px;padding:0 10px}
+ .customBench .signature span,.customBench #fresh span,.customBench #singleMode svg,.customBench #controls .runType,.customBench #configOut span{display:none}
+ .customBench .signature svg{width:31px}
+ .customBench .signature:after{display:none}
+ .customBench header #fresh{padding:0 8px;margin-left:2px}
+ .customBench header :is(#experiments,#logs,#more,#quickMode){padding:0 7px}
+ .customBench #controls #configOut{padding:0 9px}
+}
+@media(max-width:550px){
+ .customBench #state{max-width:29vw;overflow:hidden;text-overflow:ellipsis;display:block}
+ .customBench #state:before,.customBench header #singleMode{display:none}
+ .customBench #controls #benchMessage{max-width:100%}
+ .customBench header #experiments{font-size:13px;gap:2px}
+ .customBench #controls{height:75px;flex-wrap:wrap;justify-content:space-between;gap:3px;padding:6px 10px}
+ .customBench #controls #benchMessage{order:3;flex:1 0 100%;font-size:11.5px}
+ .customBench #controls .runClock{gap:4px}
+ .customBench #controls #time{font-size:14px}
+ .customBench #controls :is(button,a){font-size:13px;height:36px;padding:0 8px;gap:5px}
+ .customBench #controls #start{font-size:13px}
+ .customBench #stage #siteName{font-size:12px;padding:0 9px;gap:5px}
+ .customBench #tabs{padding:0;height:46px}
+ .customBench #tabs button{font-size:12.5px}
+ .customBench #drawer{--gutter:14px}
+ .customBench #stage #statusLine{font-size:10px;line-height:1.35;padding:3px 9px}
+}
+@media(max-width:380px){
+ .customBench #state,.customBench #controls .runClock svg,.customBench #controls #start svg{display:none}
+ .customBench #drawer{--gutter:10px}
+ #drawer .flightValues strong{font-size:18px}
+ #drawer .flightValues small{font-size:11px}
+ #drawer #benchPanel .aircraftRow{gap:5px}
+ #drawer .sliceLegend{gap:6px}
+}
+@media(max-height:570px){
+ .customBench #stage #mapTools{display:flex;gap:8px;top:auto;bottom:85px}
+ .customBench #stage .location{max-width:calc(100% - 122px)}
+ .customBench #stage #mapTools>div{display:flex}
+ .customBench #mapTools button+button:before{display:none}
+ .customBench #toggleSide,.customBench.showPanel #toggleSide{top:65px;bottom:auto}
+ .customBench #stage #options{top:10px;right:80px;max-height:calc(100% - 22px)}
+ .customBench #stage #cameraDock{bottom:26px}
+}
+@media(prefers-reduced-motion:reduce){.customBench button,.customBench a{transition:none}}
+
+
+/* Pointer tools sit outside the camera-view selector and remain independent
+   of the camera projection. Keep their labels visible on touch screens. */
+.customBench #stage .dragMode{
+ position:absolute;z-index:1;top:var(--edge);right:calc(var(--edge) + 64px);
+ display:flex;align-items:center;gap:2px;padding:4px;background:white;
+ box-shadow:var(--lift);border-radius:9px;
+}
+.customBench #stage .dragMode button{height:32px;padding:0 10px;gap:6px;font-size:13px}
+.customBench #stage .dragMode button[aria-pressed=true]{color:var(--key);background:#e8efff;font-weight:610}
+.customBench #stage .dragMode svg{width:18px;height:18px}
+.customBench #stage .location{max-width:calc(100% - 278px)}
+#benchCanvas[data-mouse-mode=rotate],#inspectCanvas[data-mouse-mode=rotate]{cursor:move}
+#inspectCanvas.pickingStart{cursor:crosshair}
+#benchCanvas[data-dragging],#inspectCanvas[data-dragging]{cursor:grabbing!important}
+#benchCanvas[data-dragging=rotate],#inspectCanvas[data-dragging=rotate]{cursor:move!important}
+#inspectNav .dragMode{display:flex;gap:2px;background:#101924de;padding:2px;border:1px solid #ffffff26;border-radius:8px}
+#inspectNav .dragMode button{border:0;background:none;padding:3px 8px;gap:5px;border-radius:5px}
+#inspectNav .dragMode button[aria-pressed=true]{color:#fff;background:#2856cf}
+#inspectNav .dragMode button:hover{color:white}
+#inspectNav .dragMode svg{width:16px;height:16px}
+@container (max-width:620px){
+ .customBench #stage .location{max-width:calc(100% - 92px)}
+ .customBench #stage .dragMode{right:auto;left:var(--edge);top:calc(var(--edge) + 50px)}
+}
+@media(max-height:570px){
+ .customBench #stage .dragMode{left:var(--edge);right:auto;top:calc(var(--edge) + 46px)}
+ .customBench #stage .location{max-width:calc(100% - 112px)}
+}
+
+/* MagneticNav high-legibility workbench typography scale */
+body.customBench{
+ --w:clamp(358px,33.5vw,426px);
+ font-size:16px;
+}
+.customBench>header{height:64px;min-height:64px;padding:0 12px;gap:3px}
+.customBench .signature{font-size:24.5px;font-weight:750;letter-spacing:-.45px;gap:7px}
+.customBench .signature svg{width:34px;height:30px}
+.customBench .signature:after{margin:0 6px;height:22px}
+.customBench header :is(button,#experiments,#fresh,#logs,#more,#singleMode,#quickMode){
+ height:40px;padding:0 8px;font-size:18.5px;font-weight:560;gap:5px;
+}
+.customBench header #experiments{padding-inline:5px;gap:4px}
+.customBench header #singleMode{flex:0 0 auto;font-size:19px;font-weight:640;padding-inline:5px}
+.customBench #title{max-width:260px}
+.customBench #state{flex:none;font-size:15.5px;overflow:visible}
+.customBench header #fresh{padding-inline:11px;font-size:18px;font-weight:620;margin-left:3px}
+.customBench #stage :is(button,select){font-size:19px;font-weight:580;gap:6px}
+.customBench #stage #siteName{height:46px;max-width:410px;padding:0 13px;font-size:19.5px;font-weight:600}
+.customBench #stage .dragMode{padding:4px;gap:3px;right:calc(var(--edge) + 58px)}
+.customBench #stage .dragMode button{height:38px;padding:0 10px;font-size:19px;font-weight:590;gap:5px}
+.customBench #stage .location{max-width:calc(100% - 250px)}
+.customBench #stage #cameraDock{bottom:34px;padding:5px;gap:3px}
+.customBench #stage #cameraDock button{height:42px;padding:0 9px;font-size:18.5px;font-weight:590;gap:5px}
+.customBench #stage #cameraDock button svg{width:18px;height:18px}
+.customBench #stage #statusLine{font-size:14.5px;font-weight:500;min-height:26px;padding:4px 12px}
+.customBench #tabs{height:54px;padding:0 4px}
+.customBench #tabs button{font-size:19.5px;font-weight:560;padding-inline:4px}
+.customBench #tabs button.on{font-weight:700}
+#drawer .benchPanel h3,#drawer .fieldTitle{font-size:19px;font-weight:680}
+#drawer .secHead small,#drawer .fieldRange span,#drawer .benchPanel .data,#drawer .benchPanel .data span,#drawer .benchPanel label,#drawer .precompute,#drawer .fieldCard output,#drawer .surveyNotes p{font-size:16.5px}
+.customBench #controls{height:66px}
+.customBench #controls #time{font-size:20px}
+.customBench #controls .runType,.customBench #controls :is(button,a),.customBench #controls #start{font-size:17px}
+@media(max-height:815px){
+ .customBench>header{height:60px;min-height:60px}
+ .customBench #tabs{height:50px}
+}
+@media(max-width:1260px){
+ .customBench header nav :is(#quickMode,#logs,#more) span{display:none}
+ .customBench header :is(#logs,#quickMode,#more){padding:0 6px}
+}
+@media(max-width:1080px){
+ .customBench header #state{display:none}
+}
+@container (max-width:740px){
+ .customBench #stage #cameraDock button{padding:0 7.5px;gap:4px;font-size:18px}
+ .customBench #stage #cameraDock button svg{width:16px;height:16px}
+}

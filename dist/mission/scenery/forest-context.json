@@ -1,0 +1,56 @@
+{
+  "credit": "SWISSIMAGE ©swisstopo · swissALTI3D ©swisstopo",
+  "crs": "+proj=aeqd +lat_0=46.606131 +lon_0=9.614253 +datum=WGS84 +units=m +type=crs",
+  "origin": [
+    0,
+    0,
+    1650.72900390625
+  ],
+  "side": 481,
+  "step_m": 5,
+  "half_m": 1200,
+  "orientation": "north first, local Z in decimetres",
+  "tiles": [
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2023_2765-1162/swissalti3d_2023_2765-1162_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2023_2765-1163/swissalti3d_2023_2765-1163_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2023_2765-1164/swissalti3d_2023_2765-1164_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2023_2765-1165/swissalti3d_2023_2765-1165_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2023_2766-1162/swissalti3d_2023_2766-1162_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2023_2766-1163/swissalti3d_2023_2766-1163_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2023_2766-1164/swissalti3d_2023_2766-1164_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2023_2766-1165/swissalti3d_2023_2766-1165_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2023_2767-1162/swissalti3d_2023_2767-1162_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2023_2767-1163/swissalti3d_2023_2767-1163_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2023_2767-1164/swissalti3d_2023_2767-1164_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2023_2767-1165/swissalti3d_2023_2767-1165_2_2056_5728.tif"
+  ],
+  "image_size": [
+    2925,
+    2925
+  ],
+  "imagery": {
+    "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/{x}/{y}.jpeg",
+    "zoom": 17,
+    "x": [
+      69030,
+      69042
+    ],
+    "y": [
+      46305,
+      46316
+    ],
+    "tile_count": 156,
+    "bounds": [
+      -1200,
+      -1200,
+      1200,
+      1200
+    ],
+    "step_m": 0.8205128205128205,
+    "north_up": true,
+    "product": "https://www.swisstopo.admin.ch/en/orthoimage-swissimage-10",
+    "terms": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices"
+  },
+  "terrain_sha256": "59708337907e8f6c3c01287ddca2541f42e0c5d5113f9cb1d18894236b78ca68",
+  "image_sha256": "c0c187a7189d85384e5640ff80e24e6264fed751296593664388ff88bca83910"
+}

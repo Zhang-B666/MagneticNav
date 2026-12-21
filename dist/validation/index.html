@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>苏黎世航磁实验 · 独立核对</title>
+<script type="importmap">{"imports":{"three":"/vendor/three.module.js"}}</script><link rel="stylesheet" href="validation.css">
+<div class="row"><a href="/?bench=1" id="back">‹ 返回主实验台</a><a href="regions.html">对照山林、湖岸和城区 ›</a></div><header><div><strong>航磁探测　/　独立验收　·　R19</strong><h1>苏黎世城区 · 航磁试飞回放</h1></div><nav id="tabs"></nav></header>
+<div class="top"><p id="summary"></p><small id="source"></small></div>
+<div id="world">
+<canvas id="benchCanvas" aria-label="苏黎世归档三维场景"></canvas>
+<div id="sample" hidden><span id="readingTime"></span><br><strong id="amplitude"></strong> 纳特斯拉<br>总场 <b id="total"></b> 纳特斯拉</div>
+<div id="cam"><button data-mode="scene">全景</button><button data-mode="top">俯视</button><button data-mode="follow">跟飞</button><button data-mode="ore">磁体透视</button><button id="dots" aria-pressed="false">全部测点</button></div>
+</div>
+<div class="timeline"><button id="play">播放 20 倍速</button><input type="range" min="0" max="1000" step="1" value="1000" aria-label="航迹回放位置" id="scrub"><span id="clock"></span></div>
+<small id="flightTitle">加载冻结测区…</small>
+<p>绿色线取自机心探头同步记录。机体按归档姿态回放，概览放大机体，跟飞显示原始比例。“全部测点”显示整次实验的格网均值。下方两张图使用相同平面范围。</p>
+<div class="row"><article><h2>起飞前　·　正演参考场</h2><small id="alt"></small>
+<figure><canvas id="truth"></canvas><div class="ramp"></div><div class="row" id="trange"></div></figure>
+<output id="tval">移动到图中查看网格值。北向上，东向右。</output></article>
+<article><h2>沿航迹　·　模拟探头总场异常</h2><small id="count"></small>
+<figure><canvas id="obs"></canvas><div class="ramp"></div><div class="row" id="orange"></div></figure>
+<output id="oval">每格取有效读数均值。深色为空白，未测到的地方不填值。</output></article></div>
+<section><h2>模拟探头的局部高程</h2><p id="heights"></p><canvas id="profile" width="1400" height="148"></canvas><div class="row"><small>起飞后第 0 秒</small><small id="end"></small></div></section>
+<footer><p id="example"></p><p id="check"></p><p>纳特斯拉是磁场强度单位。总场异常等于总场强度减去该位置的背景强度。两张图各用自己的色标，测量高度和正演切片高度不同，不能按颜色逐格比较。真实地形来自 swisstopo，轮廓来自 OpenStreetMap。地物含推演，地下磁体与岩层为实验设定。两次实验的场景版本、测线数与后端不同，不能据此比较算法优劣。所有结果均为仿真。</p>
+<div class="row"><a id="csv">下载已采样格网 CSV</a><a id="json">核对记录 JSON</a></div></footer>
+<script>
+const runs=[]
+const $=id=>document.getElementById(id)
+const ramp=[[56,92,187],[72,200,236],[86,223,173],[251,221,114],[241,119,80]]
+function paint(c,r,n,m,items,handler){
+ c.width=n;c.height=m
+ const ctx=c.getContext('2d'),vals=Array.from(items.values(),x=>x[0]),a=Math.min(...vals),b=Math.max(...vals)
+ r.innerHTML='<small>'+a.toFixed(3)+'</small><small>总场异常 · 纳特斯拉</small><small>'+b.toFixed(3)+'</small>'
+ for(const [i,[v]] of items){
+  const s=4*(v-a)/(b-a||1),k=Math.min(3,Math.floor(s))
+  ctx.fillStyle='rgb('+ramp[k].map((c,j)=>Math.round(c+(s-k)*(ramp[k+1][j]-c))).join(',')+')'
+  ctx.fillRect(i%n,m-1-Math.floor(i/n),1,1)
+ }
+ c.onpointermove=e=>{
+  const rect=c.getBoundingClientRect()
+  const x=Math.floor((e.clientX-rect.left)*n/rect.width),y=m-1-Math.floor((e.clientY-rect.top)*m/rect.height)
+  handler(x,y,items.get(y*n+x))
+ }
+}
+function show(a,i){
+ document.dispatchEvent(new CustomEvent('chooseFlight',{detail:i}))
+ for(const [j,b] of Array.from($('tabs').children).entries())b.setAttribute('aria-pressed',i===j)
+ const c=a.guard
+ $('summary').innerHTML='单机飞行 <b>'+a.time+' 秒</b>，采集 '+a.total.toLocaleString()+' 条模拟读数，其中 <b>'+a.accepted.toLocaleString()+' 条</b>入图。状态为 '+(a.state==='COMPLETED'?'完整结束':a.state)+'。全程最小保守净距为 '+c.minimum_clearance_m.toFixed(2)+' 米。'
+ $('source').textContent='测区 410 米 × 410 米　/　场景 '+a.revision+'　/　磁场 '+a.field+'　/　'+c.counts.buildings+' 栋楼、'+c.counts.trees+' 个树冠、'+c.counts.bridges+' 段桥面　/　磁体中心埋深 '+a.depth+' 米'
+ $('alt').textContent='局部高程 '+a.height+' 米，三维场体 '+a.ax.join(' × ')+' 个采样点'
+ $('count').textContent='共 '+a.grid+' 格，其中 '+a.n+' 格有读数。每格边长约 '+(410/a.nx).toFixed(2)+' 米'
+ const [nx,ny]=a.ax
+ paint($('truth'),$('trange'),nx,ny,new Map(a.fieldData.map((v,j)=>[j,[v]])),(x,y,r)=>{if(r)$('tval').textContent='东 '+(-205+410*x/(nx-1)).toFixed(1)+' 米，北 '+(-205+410*y/(ny-1)).toFixed(1)+' 米，异常 '+r[0].toFixed(3)+' 纳特斯拉'})
+ const cells=new Map(a.cells.map(v=>[v[0],[v[5],v]]))
+ paint($('obs'),$('orange'),a.nx,a.ny,cells,(x,y,r)=>{$('oval').textContent=r?'格号 '+r[1][0]+'，共 '+r[1][1]+' 条，异常均值 '+r[0].toFixed(3)+' 纳特斯拉，平均高程 '+r[1][4].toFixed(2)+' 米':'此处未测'})
+ const ex=a.cells[0]
+ $('tval').textContent='网格点由 SimPEG 正演得到。北向上，东向右。'
+ $('oval').textContent='深色为空白。移动到航迹上可查读数。'
+ $('example').textContent='以格号 '+ex[0]+' 为例，'+ex[1]+' 条有效读数的平均高程为 '+ex[4].toFixed(3)+' 米，总场异常均值为 '+ex[5].toFixed(3)+' 纳特斯拉，总场强度均值为 '+ex[6].toFixed(3)+' 纳特斯拉。'
+ $('check').textContent='按原始探头记录重新分格，所有格的磁场均值与页面存档相差不到 0.000001 纳特斯拉。按障碍上界加 20 米抽查，'+a.check.n+' 个分散点的最大插值差为 '+a.check.max_abs_nt.toFixed(3)+' 纳特斯拉，磁体附近 '+a.check.near_ore.n+' 个点的最大差为 '+a.check.near_ore.max_abs_nt.toFixed(3)+' 纳特斯拉。'
+ const [lo,hi]=a.heightRange
+ $('heights').textContent='高程从 '+lo+' 到 '+hi+' 米，按测区局部零点计算。曲线为沿时间抽取的探头位置，不代表离地净距。'
+ const p=$('profile'),g=p.getContext('2d')
+ g.clearRect(0,0,p.width,p.height)
+ g.strokeStyle='#274652'
+ for(let i=0;i<=10;i++){g.beginPath();g.moveTo(i*140,0);g.lineTo(i*140,148);g.stroke()}
+ g.beginPath();g.strokeStyle='#63dec5';g.lineWidth=2.4
+ for(const row of a.track)g.lineTo(row[0]*p.width/a.time,p.height-14-(row[3]-lo)*120/Math.max(1,hi-lo))
+ g.stroke()
+ $('end').textContent=a.time+' 秒'
+ $('csv').href=a.id+'-grid.csv';$('json').href=a.id+'-check.json'
+}
+function startReplay(){
+runs.forEach((r,i)=>{const b=document.createElement('button');b.textContent=(r.kind==='kinematic'?'运动学':'Webots')+' · '+r.lines+' 条测线';b.onclick=()=>show(r,i);$('tabs').append(b)})
+show(runs[0],0)
+}
+</script><script type="module">
+import {readPack,siteFrom} from './pack.js'
+import {inspect3d} from '/mission/inspect3d.js'
+import {grid} from '/mission/resources.js'
+import {readingScale} from '/mission/observationView.js'
+const view=inspect3d($('benchCanvas'))
+let ready=false,cursor=1,playing=false,animation,active,pack,token=0
+const msg=$('flightTitle'),s=$('scrub'),dots=$('dots')
+function stop(){
+ playing=false;cancelAnimationFrame(animation);$('play').textContent='播放 20 倍速'
+}
+function seek(t){
+ if(!ready)return
+ cursor=Math.min(1,Math.max(t,0));s.value=cursor*1000
+ const path=active.route,obs=active.observed,at=cursor*active.time
+ let lo=0,hi=obs.length
+ while(lo+1<hi){
+  const mid=(lo+hi)>>1
+  if(obs[mid][0]<=at)lo=mid
+  else hi=mid
+ }
+ const row=obs[lo],k=cursor===1?obs.length:lo,p=path[k]
+ const trail=[],stride=Math.max(1,Math.ceil(path.length/2300))
+ for(let j=0;j<k;j+=stride)trail.push(path[j])
+ trail.push(p)
+ view.locate(p,trail,cursor===1?active.endRotation:row.slice(3))
+ $('clock').textContent=(cursor===1?active.time:row[0]).toFixed(3)+' 秒'
+ $('sample').hidden=false
+ $('readingTime').textContent='机心探头 · '+row[0].toFixed(3)+' 秒'
+ $('amplitude').textContent='异常 '+(row[2]>0?'+':'')+row[2].toFixed(3)
+ $('total').textContent=row[1].toFixed(3)
+ msg.textContent='机心东向 '+p[0].toFixed(2)+' 米　北向 '+p[1].toFixed(2)+' 米　局部高程 '+p[2].toFixed(2)+' 米　·　整段 '+active.time+' 秒'
+}
+$('play').onclick=()=>{
+ if(!ready)return
+ if(playing){stop();return}
+ if(cursor>=1)seek(0)
+ playing=true;$('play').textContent='暂停回放'
+ const start=performance.now(),from=cursor
+ function tick(now){
+  if(!playing)return
+  seek(from+Math.max(0,now-start)*.020/active.time)
+  if(cursor===1)stop();else animation=requestAnimationFrame(tick)
+ }
+ animation=requestAnimationFrame(tick)
+}
+s.oninput=()=>{stop();seek(s.value/1000)}
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{if(ready)view.mode(b.dataset.mode)}
+dots.onclick=()=>{
+ if(!ready)return
+ const on=dots.getAttribute('aria-pressed')!=='true'
+ dots.setAttribute('aria-pressed',on)
+ if(on){
+  view.mode('scene')
+  view.readings(active.cells,readingScale(active.cells).pigment)
+ }else view.readings(null)
+}
+async function open(i){
+ $('sample').hidden=true
+ const n=++token;ready=false;stop()
+ active=runs[i];dots.setAttribute('aria-pressed','false')
+ const site=siteFrom(pack,pack.sites[active.id],pack.bed)
+ await view.landscape(grid(site),{backend:active.kind,planner:'fixed_lawnmower',drone:active.drone,ore_bodies:active.ores},{info:{color:'#b8bcb9'}})
+ if(n!==token)return
+ ready=true;seek(1)
+}
+document.addEventListener('chooseFlight',e=>open(e.detail).catch(err=>msg.textContent=err.message))
+try{
+ pack=await readPack('flight.bin')
+ runs.push(...pack.flights);startReplay()
+}catch(e){msg.textContent='无法载入归档场景 · '+e.message}
+</script></html>

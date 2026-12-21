@@ -1,0 +1,104 @@
+/* Keep language controls in the same toolbar as the document they affect. */
+am-language{
+ display:inline-flex;align-items:center;flex:none;gap:1px;border-radius:7px;
+ padding:2px;background:#eef1f6;color:#526077;vertical-align:middle;line-height:1;
+ font-family:"Inter UI","Noto Sans SC UI","Microsoft YaHei UI",sans-serif
+}
+body>header am-language{margin-left:8px}
+body>header>div am-language,body[data-workbench=quick]>header am-language{
+ background:#ffffff18;color:#c9d9e8
+}
+body>header>div am-language{margin:4px 0}
+body #dialog>.row>am-language{margin-left:auto}
+body :is(header,#dialog) am-language[role=group] button[type=button]{
+ display:inline-flex;align-items:center;justify-content:center;min-width:38px;width:auto;
+ height:31px;min-height:0;padding:0 8px;color:inherit;background:transparent;
+ font:600 15.5px/1 "Inter UI","Noto Sans SC UI","Microsoft YaHei UI",sans-serif;
+ border:0;border-radius:5px;box-shadow:none;margin:0;cursor:pointer;letter-spacing:0
+}
+body :is(header,#dialog) am-language button:hover:not(:disabled){background:#ffffff7a;color:#1a428b}
+body :is(header,#dialog) am-language[role=group] button[type=button][aria-pressed=true]{
+ color:#204fae;background:white;box-shadow:0 1px 3px #24345221;cursor:default
+}
+body :is(header,#dialog) am-language button:focus-visible{outline:2px solid #4a77da;outline-offset:2px}
+/* Asset editor uses an absolutely positioned tab row over the dialog title. */
+#dialog .assetBread{right:158px}
+html:lang(en) #dialog .resourceEntry:has(.assetRemove) .assetItem{
+ padding:10px 11px 31px;align-items:flex-start
+}
+html:lang(en) #dialog .assetItem svg{margin-top:1px}
+html:lang(en) #dialog .resourceEntry .assetRemove{
+ top:auto;bottom:4px;right:5px;transform:none;opacity:.83
+}
+html:lang(en) #dialog .resourceEntry .assetRemove:hover{opacity:1}
+body>header>.heading:has(am-language){flex-wrap:wrap}
+#dialog:has(.assetPage)>.row am-language{color:#d2dce8;background:#ffffff15}
+#dialog:has(.assetPage)>.row h2{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:lang(en) .customBench #controls #start{flex:1 0 auto;width:auto}
+html:lang(en) .customBench #controls .runActions{width:auto;min-width:var(--w)}
+html:lang(en) .customBench #controls #configOut{padding-inline:10px}
+@media(max-width:990px) and (min-width:921px){
+ html:lang(en) #dialog .assetBread{gap:2px}
+ html:lang(en) #dialog .assetBread button[data-kind]{padding-inline:6px}
+}
+@media(max-width:820px),(max-height:570px){
+ html:lang(en) .customBench #controls .runActions{min-width:0}
+}
+@media(max-width:440px){
+ #dialog:has(.assetPage)>.row h2{padding-left:78px;font-size:12px}
+ #dialog .assetBread #libBack{font-size:12px;padding:4px}
+ #dialog:has(.assetPage)>.row{padding-inline:8px}
+}
+html:lang(en) .inspectBox.loadingPreview::after{content:'Building the 3D scene and collision mesh…'}
+html:lang(en) .inspectBox.loadingPreview.failed::after{content:'Scene unavailable. Select the survey area again.'}
+html:lang(en) .assetBody.choosingSite:has(.surveyMap) #libName:after{content:'World map · Select area'}
+html:lang(en) #dialog :is(p,small,label,.data,.row,button){word-break:normal;overflow-wrap:anywhere}
+html:lang(en) #dialog .data{gap:8px}
+html:lang(en) #dialog .data b{text-align:right}
+html:lang(en) .customBench #stage #cameraDock button{padding-inline:8px}
+html:lang(en) .customBench header #state{min-width:0;overflow:hidden;text-overflow:ellipsis}
+html:lang(en) .customBench #tabs button{padding-inline:4px}
+html:lang(en) .customBench #drawer .data{gap:10px}
+html:lang(en) .customBench #drawer .data b{text-align:right}
+html:lang(en) .customBench #drawer h3{line-height:1.45}
+html:lang(en) body[data-workbench=quick]>header{gap:6px}
+html:lang(en) body[data-workbench=quick] #modes{margin-left:0}
+html:lang(en) body[data-workbench=quick] #views button{padding-inline:9px}
+@media(max-width:1260px){
+ html:lang(en) .customBench header nav :is(#quickMode,#logs,#more) span{display:none}
+ body[data-workbench=quick]>header :is(#fresh,#logs,#more){font-size:0;gap:0;padding-inline:8px}
+}
+@media(max-width:990px){
+ body[data-workbench=quick]>header .brand{font-size:0;gap:0}
+ body[data-workbench=quick]>header .brand svg{margin-right:0}
+ html:lang(en) body[data-workbench=quick]>header #experiments{display:none}
+}
+@media(max-width:780px){
+ .customBench header .signature span,.customBench header .signature:after{display:none}
+ .customBench header #fresh span{display:none}
+ body>header am-language{margin-left:2px}
+}
+@media(max-width:650px){
+ body[data-workbench=quick]>header .brand{display:none}
+ body[data-workbench=quick]>header #customMode{max-width:130px;white-space:normal;line-height:1.15}
+ body[data-workbench=quick]>header :is(#fresh,#logs,#more){padding-inline:5px}
+ html:lang(en) .customBench header #state{display:none}
+}
+@media(max-width:520px){
+ .customBench header #state{display:none}
+ .customBench header nav button:is(#fresh,#quickMode,#more,#logs){padding-inline:6px}
+ body[data-workbench=quick]>header{padding:0 6px;gap:2px!important}
+ body[data-workbench=quick]>header #customMode{font-size:0;padding:5px;gap:0}
+ body[data-workbench=quick]>header #customMode svg{display:block}
+ body[data-workbench=quick]>header #modes button{font-size:11px;padding:6px 4px}
+ html:lang(en) body[data-workbench=quick] #views button{padding-inline:5px;font-size:11px;gap:3px}
+ html:lang(en) body[data-workbench=quick] #views button svg{display:none}
+}
+@media(max-width:349px){
+ body>:is(header,#dialog)>am-language[role=group] button[type=button][aria-pressed=true]{display:none}
+}
+@media(max-width:370px){
+ .customBench header .signature{display:none}
+ body[data-workbench=quick]>header #modes button:before{display:none}
+ body[data-workbench=quick]>header :is(#fresh,#logs,#more){padding-inline:3px}
+}

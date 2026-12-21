@@ -1,0 +1,33 @@
+{
+  "schema": "aeromag.vehicle/2",
+  "name": "M350 RTK · MagArrow II 吊挂仿真",
+  "dimensions_m": [
+    0.81,
+    0.67,
+    0.43
+  ],
+  "rotor_span_m": 0.895,
+  "color": "#53616b",
+  "assembly": {
+    "frame": "m350",
+    "prop": "2112",
+    "instrument": "magarrow",
+    "mount": "sling",
+    "frame_name": "DJI Matrice 350 RTK",
+    "prop_name": "DJI 2112 高原低噪桨",
+    "instrument_name": "Geometrics MagArrow II",
+    "battery": "DJI TB65 × 2",
+    "offset": [
+      0,
+      0,
+      -1.5
+    ],
+    "size": 0.5334,
+    "spacing": 0.5,
+    "hz": 5,
+    "sigma": 0.27,
+    "body_kg": 6.47,
+    "payload_kg": 1.2,
+    "extra_kg": 0
+  }
+}

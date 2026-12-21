@@ -1,0 +1,9 @@
+* -text
+/dist/outcrop/Piz.glb filter=lfs diff=lfs merge=lfs -text
+/dist/mission/scenery/forest.bin filter=lfs diff=lfs merge=lfs -text
+/dist/mission/scenery/hill.bin filter=lfs diff=lfs merge=lfs -text
+/dist/outcrop/DJI_20240910172717_0112_D.JPG filter=lfs diff=lfs merge=lfs -text
+/dist/outcrop/DJI_20240910172922_0131_D.JPG filter=lfs diff=lfs merge=lfs -text
+/dist/outcrop/DJI_20240910173212_0148_D.JPG filter=lfs diff=lfs merge=lfs -text
+/dist/outcrop/rock-detail.bin filter=lfs diff=lfs merge=lfs -text
+/dist/outcrop/rock.bin filter=lfs diff=lfs merge=lfs -text

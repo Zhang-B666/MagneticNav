@@ -1,0 +1,142 @@
+{
+  "format": "scenery/1",
+  "units": "metres",
+  "order": "south to north, west to east",
+  "step_m": 0.3333333333333333,
+  "sample": "cell centre",
+  "channels": [
+    "i16le ground z cm",
+    "i16le canopy z cm",
+    "u8 coverage confidence",
+    "u8 lower height fraction",
+    "u8 lower density",
+    "u8 accepted count"
+  ],
+  "credit": "swissSURFACE3D + swissALTI3D ©swisstopo",
+  "low_measured_cells_definition": "cells with at least one accepted return and encoded top 0.50 to 2.80 m above ground",
+  "use": "visual only, not a collision model",
+  "sites": {
+    "forest": {
+      "asset": "asset_d16fe3a7af6e",
+      "paired": "asset_55f99a700fc9",
+      "scene": "581a14178fbb5676ed7abbd197db5153776b9cdda93414eacf6006855d0c8012",
+      "revision": "b817103bc976e9340de96b4d581bb03aeeceac678073d7feba8342aad32c2da4",
+      "paired_revision": "a96f97b559c557e1b22ee739b8fb57d85e60cc8e861ee6c72f6e07c59bf8f837",
+      "cloud": "af0ed0d9bad8a4a346bd785e8de6e1eb22aec5f81a36dcfd7feb5018b919cb42",
+      "payload": "0de6fd66c0dda077eb66f750f159abae81d923257c1e153c2fd09ddf3e831b78",
+      "width": 600,
+      "height": 600,
+      "year": 2020,
+      "center": [
+        9.614253,
+        46.606131
+      ],
+      "shape": [
+        1800,
+        1800
+      ],
+      "sha256": "14168c6f530ad37182b6b3d6b39e881db8d2b06b4ab7ae687b7380ec595f613f",
+      "source_ground": "f9c9592cb13ce151b54af305722015f322da256be32473dc0c23acbcdcf824aa",
+      "returns": 10721945,
+      "measured_cells": 2026558,
+      "interpolated_cells": 240927,
+      "rejected_cells": 3000,
+      "low_measured_cells": 116524,
+      "max_height_m": 43.259,
+      "lower_cells": 2125941,
+      "orthophoto": {
+        "file": "forest.jpg",
+        "width": 4000,
+        "height": 4000,
+        "sha256": "9a48010eac57b2cc493c560d1a3833293b887f598796be3e6e96f1490bf34fac",
+        "crs": "+proj=aeqd +lat_0=46.606131 +lon_0=9.614253 +datum=WGS84 +units=m +type=crs",
+        "bounds": [
+          -300.0,
+          -300.0,
+          300.0,
+          300.0
+        ],
+        "north_up": true,
+        "credit": "SWISSIMAGE ©swisstopo",
+        "mosaic_year": 2025,
+        "product": "https://www.swisstopo.admin.ch/en/orthoimage-swissimage-10",
+        "terms": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices",
+        "sources": [
+          {
+            "url": "https://data.geo.admin.ch/ch.swisstopo.swissimage-dop10/swissimage-dop10_2025_2766-1163/swissimage-dop10_2025_2766-1163_0.1_2056.tif",
+            "sha256": "c7912103d7da7f08325a366746602b7deb1a4ccbb11877651e7e36fa133021eb"
+          },
+          {
+            "url": "https://data.geo.admin.ch/ch.swisstopo.swissimage-dop10/swissimage-dop10_2025_2766-1164/swissimage-dop10_2025_2766-1164_0.1_2056.tif",
+            "sha256": "411409cea12753fff4fa606b195add6f9a4346adef1fdfed4ef6acb02835bd45"
+          }
+        ]
+      }
+    },
+    "hill": {
+      "asset": "asset_4cbf22aa2936",
+      "paired": "asset_201ea8032811",
+      "scene": "11127117e828921163ac077fc00cc786f92b0321528d0980fb00c08c71e55f0f",
+      "revision": "589ef8bc2eb4a249fe6a9e77d7b0a21fbcfc34ab6afb059db9c76e7bd1633ef5",
+      "paired_revision": "dbc791ac1a3a5c9ad307af1eb2f52ec93a3f053517f2e20178681653718571fd",
+      "cloud": "9c455218677481a9159ed3aea92e0f86b142ab05ef89d0497fd1601af17c0e02",
+      "payload": "e9c546477dd75ea6c019243509ee295639b96b4fc8b929080d3e62d6bfbe3a4b",
+      "width": 489,
+      "height": 419,
+      "year": 2021,
+      "center": [
+        9.6299545,
+        46.6058625
+      ],
+      "shape": [
+        1257,
+        1467
+      ],
+      "sha256": "e600ea3d0ea13f5a0dd09458f300559f32b3373d798926fc8579179011af202d",
+      "source_ground": "ce34fd47408fa18c0c414556ea452f080f9b30a8880581c5f357b97c0dc87ca2",
+      "returns": 3004191,
+      "measured_cells": 73961,
+      "interpolated_cells": 13448,
+      "rejected_cells": 349,
+      "low_measured_cells": 38918,
+      "max_height_m": 17.116,
+      "lower_cells": 73583,
+      "orthophoto": {
+        "file": "hill.jpg",
+        "width": 3260,
+        "height": 2793,
+        "sha256": "b8f4a54cef65be099df10a7018fcc9ca5b02f74af506d20781b514314e19b6bf",
+        "crs": "+proj=aeqd +lat_0=46.6058625 +lon_0=9.6299545 +datum=WGS84 +units=m +type=crs",
+        "bounds": [
+          -244.5,
+          -209.5,
+          244.5,
+          209.5
+        ],
+        "north_up": true,
+        "credit": "SWISSIMAGE ©swisstopo",
+        "mosaic_year": 2025,
+        "product": "https://www.swisstopo.admin.ch/en/orthoimage-swissimage-10",
+        "terms": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices",
+        "sources": [
+          {
+            "url": "https://data.geo.admin.ch/ch.swisstopo.swissimage-dop10/swissimage-dop10_2025_2767-1163/swissimage-dop10_2025_2767-1163_0.1_2056.tif",
+            "sha256": "e93db7449315e58d0a6cf502d59985c7cb4b787a8ca153b2d4749bf308c32bb5"
+          },
+          {
+            "url": "https://data.geo.admin.ch/ch.swisstopo.swissimage-dop10/swissimage-dop10_2025_2767-1164/swissimage-dop10_2025_2767-1164_0.1_2056.tif",
+            "sha256": "b63cea6080ec81b40ee2dd8b3777f4193e3660fb3df9975e75a38fca39519a4c"
+          },
+          {
+            "url": "https://data.geo.admin.ch/ch.swisstopo.swissimage-dop10/swissimage-dop10_2025_2768-1163/swissimage-dop10_2025_2768-1163_0.1_2056.tif",
+            "sha256": "2fb13926c7bf5026dbdffec3dcffe7335ac9a61151fcc44eb6541d6e7755c774"
+          },
+          {
+            "url": "https://data.geo.admin.ch/ch.swisstopo.swissimage-dop10/swissimage-dop10_2025_2768-1164/swissimage-dop10_2025_2768-1164_0.1_2056.tif",
+            "sha256": "bdd30a855dcfeb68f820b138513890e7c0f3d50f1e211c8c6de0bf94fd89dbc0"
+          }
+        ]
+      }
+    }
+  }
+}

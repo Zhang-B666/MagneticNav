@@ -1,0 +1,51 @@
+{
+  "active_import_file": {
+    "file": "Wasatch山体_原始米制地形.npz",
+    "sha256": "c90f876b2e346f723413c782edea82da7b71330a916ce60db41194ea6be6e01c",
+    "grid_shape": [
+      127,
+      127
+    ],
+    "bounds_m": [
+      -126.0,
+      126.0,
+      -126.0,
+      126.0,
+      -17.76611328125,
+      49.676025390625
+    ],
+    "relief_m": 67.442138671875,
+    "vertical_scale": 1.0
+  },
+  "original_selection_metadata": {
+    "scene": "WasatchFoothill",
+    "selected": {
+      "offset_m": [
+        -100,
+        -600
+      ],
+      "center_utm_m": [
+        431765.76712275035,
+        4509830.430566747
+      ],
+      "relief_m": 39.770904541015625,
+      "slope_p50_deg": 8.863633202983582,
+      "slope_p95_deg": 20.830449345307716,
+      "distance_from_old_center_m": 30674.164693892806,
+      "eligible": true,
+      "score": 0.4730732441331036
+    },
+    "center_lonlat": [
+      -111.80811890229369,
+      40.736587063265645
+    ],
+    "elevation_reference_m": 1570.459228515625,
+    "vertical_scale": 1.0,
+    "altitude_m": 79.676025390625,
+    "finite_host_half_extent_m": 1050.0,
+    "finite_host_padding_m": 930.0,
+    "download_sha256": "5ecca83952a10385063ea07133ef9427f43568e2ad9d3f9d25d0ddc0b711fdc1",
+    "selection_policy_sha256": "165f977dd4f923b209e59f3f1da34eaeb1f6f493cf633a606902de6bb800ebc8",
+    "note": "Terrain-selected before field generation; search/forward footprints do not overlap previous USGS central patch"
+  }
+}

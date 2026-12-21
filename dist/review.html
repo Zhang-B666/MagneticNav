@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1"><title>磁航 · 实验复盘</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#123448;background:#edf4f5;font:14px/1.6 "Microsoft YaHei UI",sans-serif}header{background:#123448;color:white}main,header>div{max-width:1340px;padding:0 3vw;margin:auto}.row,header>div{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header>div{min-height:52px}header b{font-size:17px;letter-spacing:2px}header code{color:#edf4f5}code,output,.meta{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}.title{margin:22px 0 17px}h1,h2,p{margin:0}h1{font:700 clamp(23px,2vw,32px)/1.4 "Microsoft YaHei",sans-serif;margin-bottom:5px}p,small,.sub{color:#506877}small{font-size:13px}h2{font-size:16px}.paper{background:white;padding:18px 24px;border-radius:12px;box-shadow:0 2px 8px #1234480d}.maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.2%;margin:16px 0 12px}canvas{display:block;width:100%;aspect-ratio:1;cursor:crosshair;border-radius:4px}output{font-size:22px;font-weight:bold}.cap{margin-bottom:6px;gap:3px}.key{display:flex;align-items:center;gap:8px;font:14px Consolas,monospace}.scale{width:clamp(120px,16vw,280px);height:10px;background:linear-gradient(90deg,#246192,#f5f8fa,#b84c29);border-radius:3px}input{accent-color:#007969}label,button{cursor:pointer}button{font:inherit;font-weight:600;color:#007969;background:white;border:1px solid #007969;border-radius:6px;padding:6px 11px}button:hover{background:#edf4f5}:focus-visible{outline:3px solid #007969;outline-offset:3px}.bar{padding-bottom:13px;border-bottom:1px solid #dce7eb}.read{padding:12px 0 0;border-top:1px solid #dce7eb}.read b{color:#007969}.notes{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:18px 0 26px}.notes h2{margin-bottom:5px}.notes p{line-height:1.85}.axis{font-size:12px;margin-top:4px;color:#506877}.risk{color:#b84c29}a{color:#007969;text-underline-offset:4px}footer{padding-bottom:28px}article{min-width:0}.check{display:flex;gap:15px;flex-wrap:wrap}.key span{font-weight:bold}@media(max-width:820px){.maps,.notes{grid-template-columns:1fr;gap:16px}.paper{padding:14px}header>div{padding-block:10px;gap:4px}.title{margin-top:16px}.axis{display:flex}.read, .bar{gap:8px}body{font-size:13px}output{font-size:19px}.maps{max-width:540px;margin-inline:auto}header code{font-size:11px}}
+[hidden]{display:none!important}
+#heading,#settings{overflow-wrap:anywhere}
+#summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:12px 20px;padding:14px 18px;margin-bottom:14px}
+#summary>div{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:10px;border-left:3px solid #d2e2e6;padding-left:12px}
+#summary>div.current{border-color:#007969;color:#007969}
+#summary strong{font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#summary small,#summary p{grid-column:1/-1}
+#summary p{border-top:1px solid #dce7eb;padding-top:9px}
+@media(max-width:810px){#summary{grid-template-columns:repeat(2,1fr)}#summary>div{grid-template-columns:1fr}#summary{gap:10px}}
+#observed{margin-bottom:18px}
+#delivery .switchScope{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#delivery select{font:inherit;border:1px solid #91aab4;border-radius:6px;padding:5px 9px;background:white;color:#123448}
+#delivery a{margin-left:auto;color:#126968}
+#delivery p{margin:8px 0 0;font-variant-numeric:tabular-nums;color:#506877}
+#setupFacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;padding:10px 0 14px;line-height:1.6}
+#setupFacts dt{font-size:12px;color:#627b86}
+#setupFacts dd{font-size:14px;margin:0;overflow-wrap:anywhere}
+#parameters{font:12px/1.7 monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:48vh;overflow:auto}
+#observed:not([hidden]){display:grid;grid-template-columns:minmax(280px,1fr) minmax(275px,1fr);column-gap:30px;row-gap:12px;align-items:start}
+#observed .fieldCard{grid-row:1/6;grid-column:1}
+#observed .fieldTitle,#observed .fieldRange,#observed .fieldSwitch{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#observed .fieldRange{font:13px/2 Consolas,monospace;color:#506877}
+#observed .fieldTitle{padding-top:10px}
+#observed .fieldImage{position:relative;background:#09202c;border-radius:8px;margin-top:10px;padding:10px}
+#observed .fieldImage canvas{margin:auto}
+#observed .fieldImage b{position:absolute;top:12px;right:12px;color:white;pointer-events:none}
+#observed .fieldScale{height:6px;border-radius:4px;background:linear-gradient(90deg,#3566ee,#28c4e4,#32df75,#ecdf33,#ef4e32)}
+#observed button[aria-pressed=true]{background:#007969;color:white}
+#observed output{display:block;font-size:14px;margin-bottom:4px}
+#observed summary{cursor:pointer;color:#007969}
+@media(max-width:800px){#observed:not([hidden]){grid-template-columns:1fr}#observed .fieldCard{grid-row:auto}}
+</style>
+<link rel="stylesheet" href="/mission/i18n/ui.css">
+<script type="module" src="/mission/i18n/ui.js"></script>
+<script type="importmap">{"imports":{"three":"/vendor/three.module.js"}}</script>
+<header><div><b>航磁探测　/　单机记录</b><code id="run"></code><a style="color:white" href="/?bench=1">返回主实验台</a><am-language></am-language></div></header>
+<main>
+<div class="title row"><div><h1 id="heading">正在读取实验存档</h1><p id="settings"></p></div>
+<div><b id="status"></b><p id="source"></p></div></div>
+<p id="info" style="margin-bottom:14px"></p>
+<section class="paper" id="summary" aria-label="探头读数、估计输入与误差评估" hidden></section>
+<details class="paper" style="margin-bottom:14px"><summary style="cursor:pointer">查看记录的实验参数</summary><dl id="setupFacts"></dl><details><summary style="cursor:pointer">完整配置和单位</summary><pre id="parameters"></pre></details></details>
+<div id="frames" class="row" style="margin:0 0 14px" hidden><strong id="frameName"></strong><a id="switchFrame"></a></div>
+<details id="history" class="paper" style="margin-bottom:14px"><summary id="historyTitle">检查在线地图记录</summary>
+<div class="row"><span id="historyTime"></span><input type="range" aria-label="在线地图版本" id="historySeek" min="0" value="0" style="flex:1;min-width:120px"></div>
+<canvas id="historyMap" aria-label="存档在线磁图" style="max-width:520px;width:95%;margin:12px auto;display:block"></canvas>
+<p id="historyNote"></p></details>
+<section id="delivery" class="paper" style="margin-bottom:12px" hidden>
+ <div class="switchScope"><b>机间观测共享</b>
+ <select id="mapScope" aria-label="复盘观测范围"><option value="all">全机汇总</option><option value="one">1 号机可见</option></select>
+ <a id="packetFile" hidden>下载投递日志 CSV ↓</a></div>
+ <strong style="display:block;margin-top:12px;color:#126968" id="scopeCount" aria-live="polite"></strong><p id="linkParams"></p><p id="linkCounts"></p></section>
+<section id="observed"  class="paper" hidden></section>
+<p id="unavailable"></p>
+<section id="comparison" hidden class="paper">
+<div class="row bar"><div class="check"><label><input type="checkbox" id="trail" autocomplete="off"> 叠加飞行轨迹</label><label><input id="clip" type="checkbox"> <span id="old"></span></label></div>
+<div class="key"><span id="neg"></span><div class="scale"></div><span id="pos"></span> nT</div><small>磁异常单位为纳特斯拉 (nT)　·　北 ↑　东 →</small></div>
+<div class="maps" id="maps"></div>
+<div class="row read"><div><b id="coord"></b>　<span id="explain"></span></div><button id="peak">定位绝对误差最大点</button></div>
+<div class="row" style="margin-top:9px"><small>悬停或点按地图同步读数，方向键逐格移动。轨迹按水平坐标投影，飞行高度随地形变化。</small><strong id="warning"></strong></div>
+</section>
+<section class="notes"><div><h2>观测来源</h2><p id="counts"></p></div><div><h2 id="metric"></h2><p id="how"></p></div></section>
+</main><script type="module">
+import {t,generatedName} from './mission/i18n/catalog.js'
+const $=s=>document.getElementById(s);
+const names={fc_ipp_concurrent:'FC-IPP',sgp_aipp:'SGP-AIPP',fixed_lawnmower:'固定割草航线'};
+const rounded=value=>Number.isFinite(value)?String(+value.toFixed(3)):'—'
+function summarize(s,scoring,paired){
+ const root=$('summary'),data=s.observation_map
+ const add=(label,val,note,active=false)=>{
+  const item=document.createElement('div'),value=document.createElement('strong'),detail=document.createElement('small')
+  if(active)item.className='current'
+  value.textContent=val
+  detail.textContent=note
+  item.append(label,value,detail)
+  root.append(item)
+ }
+ if(Number.isFinite(s.samples))add(s.aircraft?'全机原始记录':'探头原始记录',s.samples+' 条',data?data.accepted+' 条入图，覆盖 '+data.cells.length+' 格':'未保存观测格网')
+ if(s.leader_observation_map){
+  const one=s.leader_observation_map
+  add('1 号机可见',one.accepted+' 条','本机有效读数与已送达读数，覆盖 '+one.cells.length+' 格')
+  const c=s.communication
+  add('向同伴投递',c.delivered+' / '+c.attempted+' 次','每条读数按接收方分别计数')
+ }
+ const frame=(label,meta,active)=>{
+  if(Number.isFinite(meta?.observations))add(label,meta.observations+' 条',
+   Number.isFinite(meta.cutoff)?'读数截至 '+rounded(meta.cutoff)+' 秒':'未记录读数截止时间',active)
+ }
+ frame('在线末帧使用',s.map?.metadata,!scoring)
+ frame('飞行后评分使用',s.final_score?.map?.metadata,scoring)
+ if(paired)add('本图误差评估',paired+' 点','估计与参考均有值的位置')
+ if(!root.childElementCount)return
+ root.hidden=false
+ const note=document.createElement('p')
+ const hint=[]
+ if(Number.isFinite(s.map?.metadata?.observations))hint.push('在线末帧只反映当时已采用的读数。')
+ if(s.final_score?.map?.metadata)hint.push('飞行后评分按求解器累计接纳的读数重新估计，不参与飞行决策。')
+ if(paired)hint.push('评估点来自同一高度的对照网格，与探头采样条数分开计算。')
+ if(data?.cells?.length===1)hint.push('目前只测到一格，无法据此判断整片测区的磁场变化。')
+ if(hint.length){note.textContent=hint.join('');root.append(note)}
+}
+const id=new URLSearchParams(location.search).get('run');
+async function get(url){
+ const r=await fetch('/api/'+url+'/'+id),body=await r.json();
+ if(!r.ok)throw Error(body.error||'读取失败');
+ return body;
+}
+function drawRoute(path,aircraft){
+ const tracks=(aircraft||[{trajectory:path}]).filter(track=>track.trajectory?.length)
+ if(!tracks.length)return
+ const all=tracks.flatMap(a=>a.trajectory)
+ const canvas=document.createElement('canvas');
+ canvas.width=1000;canvas.height=530;canvas.style.cssText='max-width:860px;aspect-ratio:1000/530;margin:20px auto;background:white;cursor:default';
+ canvas.setAttribute('aria-label','本次飞行航迹，北向上、东向右');
+ const x=all.map(p=>p[0]),y=all.map(p=>p[1]),cx=(Math.max(...x)+Math.min(...x))/2,cy=(Math.max(...y)+Math.min(...y))/2;
+ const scale=Math.min(900/Math.max(1,Math.max(...x)-Math.min(...x)),420/Math.max(1,Math.max(...y)-Math.min(...y)));
+ const ctx=canvas.getContext('2d')
+ const legend=document.createElement('p')
+ function repaint(){
+ ctx.clearRect(0,0,canvas.width,canvas.height)
+ legend.replaceChildren()
+ ctx.font='18px sans-serif'
+ ctx.fillStyle='#123448';ctx.fillText(t('执行轨迹 · 北 ↑   东 →'),20,30)
+ tracks.forEach(({trajectory,id,lines,samples},i)=>{
+  const color=['#007969','#2965ad','#a5317e','#b65f0c','#474485','#428429','#95352d','#195a6e'][i]
+  ctx.strokeStyle=ctx.fillStyle=color;ctx.lineWidth=4;ctx.beginPath()
+  for(const [e,n] of trajectory)ctx.lineTo(500+(e-cx)*scale,265-(n-cy)*scale)
+  ctx.stroke()
+  for(const [point,label] of [[trajectory[0],id?String(id):'起'],[trajectory.at(-1),'终']]){
+   const u=500+(point[0]-cx)*scale,v=265-(point[1]-cy)*scale
+   ctx.beginPath();ctx.arc(u,v,6,0,7);ctx.fill();ctx.fillText(t(label),u+10,v)
+  }
+  if(id){
+   const detail=document.createElement('span')
+   detail.textContent=id+' 号机 · '+(lines?lines+' 条测线 · ':'')+samples+' 条读数　'
+   detail.style.color=color;legend.append(detail)
+  }
+ })
+ }
+ repaint()
+ window.addEventListener('aeromaglanguage',repaint)
+ const route=document.createElement('details'),title=document.createElement('summary')
+ route.className='paper'
+ title.textContent='查看本次飞行航迹'
+ title.style.cursor='pointer'
+ route.append(title,legend,canvas)
+ $('unavailable').after(route)
+}
+async function onlineHistory(){
+ const load=async args=>{
+   const r=await fetch('/api/v2/online',{method:'POST',body:JSON.stringify({id,...args})})
+   if(!r.ok)throw Error('在线地图读取失败')
+   return r.json()
+ }
+ const {steps}=await load({})
+ if(!steps.length){
+   $('historyTitle').textContent='无逐帧在线图存档'
+   $('historyNote').textContent='仅展示该任务实际保存的结果。末图不代表更早时刻。'
+   $('historySeek').hidden=$('historyMap').hidden=true
+   return
+ }
+ $('historyTitle').textContent='逐帧在线磁图 · '+steps.length+' 版 · 独立于下方末帧与评分'
+ const slider=$('historySeek'),canvas=$('historyMap')
+ slider.max=slider.value=steps.length-1
+ let epoch=0
+ const render=async()=>{
+   const generation=++epoch
+   $('historyTime').textContent='读取中…'
+   canvas.hidden=true
+   $('historyNote').textContent=''
+   try{
+     const row=await load({step:steps[+slider.value]})
+     if(generation!==epoch)return
+     const m=row.map, valid=m.values.flat().filter(Number.isFinite)
+     const lim=valid.reduce((v,n)=>Math.max(v,Math.abs(n)),1)
+     canvas.width=m.x.length*6;canvas.height=m.y.length*6
+     const ctx=canvas.getContext('2d')
+     m.values.forEach((line,j)=>line.forEach((v,i)=>{
+       ctx.fillStyle=Number.isFinite(v)?'hsl('+(v<0?208:12)+' 75% '+(98-60*Math.abs(v)/lim)+'%)':'#9eabb4'
+       ctx.fillRect(i*6,canvas.height-(j+1)*6,6,6)
+     }))
+     canvas.hidden=false
+     $('historyTime').textContent=rounded(row.time_s)+' 秒 · 第 '+row.step+' 步 · 累计采集 '+row.samples+' 条'
+     $('historyNote').textContent='北向上，东向右。逐图色标 ±'+lim.toFixed(2)+' 纳特斯拉，蓝负红正，灰色缺测。切片高程 '+rounded(m.height)+' 米。有效格点 '+valid.length+' / '+(m.x.length*m.y.length)+'。采集条数与求解器实际采用条数分开统计。'
+   }catch(e){if(generation===epoch)$('historyTime').textContent=e.message}
+ }
+ slider.oninput=render
+ $('history').ontoggle=()=>{if($('history').open)render()}
+ if($('history').open)render()
+}
+function renderSetup(d){
+ const c=d.config||{},b=d.draft||{},snap=c._web_resources||{},air=c._web_airframe||{}
+ const sensors=c.magnetometers?.length?c.magnetometers:(c.magnetometer?[c.magnetometer]:[])
+ const rates=[...new Set(sensors.map(v=>v.sampling_hz).filter(Number.isFinite))]
+ const hz=rates.length?' · 每秒 '+rates.join(' / ')+' 次':''
+ const name=air.info?.assembly?.instrument_name
+ const detector=sensors.length?sensors.length+' 个探头'+hz:''
+ const survey=snap.terrain_name||snap.terrain_id||b.terrain_asset||c.terrain?.provenance
+ const rows=[
+  ['测区',survey],['机型',snap.vehicle_name||air.name||air.info?.name||b.vehicle_asset],
+  ['磁力计 · 每机',[name,detector].filter(Boolean).join(' · ')],
+  ['磁体',Array.isArray(c.ore_bodies)?c.ore_bodies.length+' 个':null],
+  ['目标净空',Number.isFinite(c.drone?.terrain_tracking_clearance_m)?c.drone.terrain_tracking_clearance_m+' 米':null],
+  ['场景版本',c._collision?.revision||b.world_revision],['正演磁场编号',c._forward?.key]
+ ]
+ for(const [key,value] of rows){
+  const block=document.createElement('div'),label=document.createElement('dt'),data=document.createElement('dd')
+  label.textContent=key
+  const id=typeof value==='string'&&/^[0-9a-f]{64}$/.test(value)
+  data.textContent=id?value.slice(0,12):value||'未记录'
+  if(id)data.title=value
+  block.append(label,data);$('setupFacts').append(block)
+ }
+ $('parameters').textContent=JSON.stringify(c,null,2)
+}
+async function openRecord(){
+ if(!/^run_[a-f0-9]{12}$/.test(id))throw Error('无效的实验编号');
+ onlineHistory().catch(e=>{$('historyTitle').textContent=e.message})
+ const [d,s]=await Promise.all([get('details'),get('run')]);
+ if(s.observation_map){
+  const {mapPanel}=await import('./mission/observationView.js')
+  $('observed').hidden=false
+  const plot=mapPanel($('observed'),null)
+  plot(s.observation_map,id,s.state)
+  const c=s.communication
+  if(c?.enabled){
+   $('delivery').hidden=false
+   $('linkParams').textContent=c.range_m+' 米内直传 · 单程 '+c.delay_ms+' 毫秒 · 设定丢包率 '+c.loss_pct+'% · 种子 '+c.seed
+   $('linkCounts').textContent='尝试投递 '+c.attempted+' 次，送达 '+c.delivered+' 次，超距 '+c.out_of_range+' 次，丢失 '+c.lost+' 次，在途 '+c.pending+' 次。1 号机收到同伴读数 '+c.leader_received+' 条。'
+   $('mapScope').disabled=!s.leader_observation_map
+   $('mapScope').onchange=()=>{
+    const leader=$('mapScope').value==='one'
+    const shown=leader?s.leader_observation_map:s.observation_map
+    const title=leader?'1 号机可见':'全机汇总'
+    $('scopeCount').textContent=title+' · '+shown.accepted+' 条有效读数 · '+shown.cells.length+' 个观测格'
+    plot(shown,id+(leader?'-uav01':'-all'),s.state)
+   }
+   $('mapScope').onchange()
+   if(['TIME_LIMIT','COMPLETED','STOPPED'].includes(s.state)){
+    $('packetFile').hidden=false
+    $('packetFile').href='/api/v3/runs/'+id+'/communication.csv'
+   }
+  }
+ }
+ const scoring=!!s.final_score && new URLSearchParams(location.search).get('frame')==='score';
+ const view=scoring?s.final_score:s;
+ const meta=view.map?.metadata||{},f=view.comparison,m=view.map;
+ if(s.final_score||s.score_error){
+   $('frames').hidden=false;
+   $('frameName').textContent=s.score_error?'评分未完成 · '+s.score_error:scoring?'飞行后评分 · 未用于在线决策':'最后保存的在线地图';
+   if(s.final_score){
+     $('switchFrame').textContent=scoring?'查看在线末帧':'查看飞行后评分';
+     $('switchFrame').href='?run='+id+(scoring?'':'&frame=score');
+   }
+ }
+ $('run').textContent=id+'　·　只读记录';
+ const aircraft=s.aircraft?.length||d.draft?.aircraft_count||1
+ const steps=d.draft?.verification_steps
+ const short=Number.isInteger(steps)&&steps>0
+ if(aircraft>1)document.querySelector('header b').textContent='航磁探测　/　多机记录'
+ if(d.draft?.experiment_name&&!generatedName(d.draft.experiment_name))$('heading').setAttribute('translate','no')
+ $('heading').textContent=d.draft?.experiment_name||'未命名实验'
+ document.querySelector('title').setAttribute('translate','no')
+ const updateTitle=()=>{document.title=$('heading').textContent+' · '+t('航磁实验复盘')}
+ window.addEventListener('aeromaglanguage',updateTitle)
+ queueMicrotask(updateTitle)
+ $('settings').textContent=[aircraft+' 架无人机',names[d.planner]||d.config?._web_external_planner?.name||d.planner||'算法未记录',
+  d.backend==='webots'?'Webots 刚体仿真':d.backend==='kinematic'?'运动学验证':'后端未记录',
+  '设定速度 '+(d.speed!=null?rounded(d.speed)+' 米/秒':'未记录'),short?steps+' 步短程验证':steps===0?'完整实验':''].filter(Boolean).join('　·　');
+ $('status').textContent=s.state==='TIME_LIMIT'&&short&&s.step===steps?'已达到预设验证步数':({COMPLETED:'已完成',TIME_LIMIT:'达到步数上限',STOPPED:'已停止',INTERRUPTED:'服务中断',FAILED:'失败'})[s.state]||s.state;
+ $('source').textContent=({effective:'引擎准备后的配置',scenario:'启动配置 · 无运行时快照',unknown:'无配置快照'})[d.source];
+ renderSetup(d);
+ const mapping=s.aircraft&&s.observation_map?'多机探头格网':({observed_samples:'测点插值估计',fc_ipp_online_gp:'FC-IPP 在线预测',sgp:'SGP 在线预测'}[d.mapper]||d.mapper||'未记录')
+ $('info').textContent='仿真时间 '+rounded(s.time_s)+' 秒'+(Number.isFinite(s.step)?' · 已飞 '+s.step+' 步':'')+'　·　成图方式 '+mapping+
+ (d.sampling?'　·　抽样策略 '+({array:'探头独立',legacy:'共享采样间隔',center:'仅 0 号探头'}[d.sampling]||d.sampling):'');
+ const accepted=Object.values(d.accepted_by_sensor||{}).reduce((s,v)=>s+v,0);
+ $('counts').textContent=(accepted?'求解器累计接纳 '+accepted+' 条。':'')+(meta.observations!=null?(scoring?'评分图记录 ':'末帧记录 ')+meta.observations+' 条。':'')+
+ (meta.by_sensor?Object.entries(meta.by_sensor).map(([key,value])=>key+' × '+value).join('，'):s.observation_map?(s.aircraft?'全机汇总图纳入 ':'观测格网纳入 ')+s.observation_map.accepted+' 条读数。各算法另行选择用于估计的样本。':'没有逐探头入图记录。原始观测条数不能当作已入图条数。');
+ const compatible=f&&m&&Array.isArray(m.x)&&m.x.length>=2&&m.y?.length===m.x.length&&
+   ['x','y','height'].every(k=>JSON.stringify(f[k])===JSON.stringify(m[k]))&&
+   [f,m].every(g=>g.values?.length===m.y.length&&g.values.every(row=>row.length===m.x.length))
+ if(!compatible){
+  summarize(s,scoring,0)
+  $('unavailable').textContent='未保存可配对的同高度方形网格，无法生成差值图。'+(s.error||s.message||'');
+  if(s.aircraft)$('unavailable').textContent=s.aircraft.length+' 机分区测量。'+(s.observation_map?'按所选观测范围汇总，插值不增加有效读数。':'未合成在线估计图。')
+  if(s.error){
+   const fail=s.error.trim().split('\n').at(-1)
+   const agl=d.draft?.drone?.terrain_tracking_clearance_m,min=d.config?.sgp?.clearance_min_m
+   $('unavailable').textContent=fail.includes('minimum_clearance')&&agl<min?'起飞前检查未通过。SGP 最低净空为 '+min+' 米，本次设置 '+agl+' 米。请在任务设置提高目标净空。':fail
+   const info=document.createElement('details'),reason=document.createElement('summary'),trace=document.createElement('pre')
+   reason.textContent='查看原始错误';trace.style.whiteSpace='pre-wrap';trace.textContent=s.error
+   info.append(reason,trace);$('unavailable').after(info)
+  }
+  if(s.trajectory?.length>1)drawRoute(s.trajectory,s.aircraft);
+  return;
+ }
+ const a=m.values.flat(),b=f.values.flat(),valid=(v,i)=>Number.isFinite(v)&&Number.isFinite(b[i]);
+ if(!a.some(valid)){summarize(s,scoring,0);$('unavailable').textContent='没有可对照的有效格点。';return}
+ const n=m.x.length,oldLimit=f.limit_nt||1, fullLimit=Math.ceil(Math.max(1,...a.map(Math.abs),...b.map(Math.abs),...a.map((v,i)=>valid(v,i)?Math.abs(v-b[i]):0)));
+ const D={x:m.x,y:m.y,path:s.trajectory||[]};
+ $('comparison').hidden=false;
+ $('old').textContent='按参考场设色标 ±'+oldLimit;
+ $('info').textContent+='　·　切片高程 '+rounded(m.height)+' 米';
+ const c=a.map((v,i)=>valid(v,i)?v-b[i]:null),paired=c.filter(Number.isFinite),fields=[a,b,c],idx=c.reduce((k,v,i)=>Math.abs(v??0)>Math.abs(c[k]??0)?i:k,c.findIndex(Number.isFinite));
+ summarize(s,scoring,paired.length)
+ $('metric').textContent='均方根误差 '+Math.sqrt(paired.reduce((sum,v)=>sum+v*v,0)/paired.length).toFixed(3)+' nT';
+ $('how').textContent='用 '+paired.length+' 个共同有效点计算估计与合成参考场之差，平方取平均再开方。灰色为缺测，正差为高估，负差为低估。'+(f.component==='total_minus_background'?'参考值为该点总场强度减去当地背景强度。':'旧记录未标明总场异常的计算方式。');
+let sel=idx;
+const method={online_gp:'高斯过程',postflight_gp:'高斯过程',observed_samples:'测点插值'}[m.source]
+const plots=[(scoring?'飞行后估计':'在线估计')+(method?' · '+method:''),'仿真参考场','差值 · 估计减参考'].map((name,k)=>{
+ const art=document.createElement('article');art.innerHTML='<div class="row cap"><h2>'+name+'</h2><output></output></div><canvas width="'+(n*30)+'" height="'+(n*30)+'" tabindex="0" aria-label="'+name+'，可用方向键移动光标"></canvas><div class="row axis"><span>' + D.x[0] + ' m</span><span>' + D.x.at(-1) + ' m</span></div>';$('maps').append(art);
+ const p=art.querySelector('canvas'),buf=document.createElement('canvas');buf.width=buf.height=(n*30);
+ function point(e){const r=p.getBoundingClientRect(),g=z=>Math.max(0,Math.min((n-1),Math.floor(z*n)));sel=g((e.clientX-r.left)/r.width)+n*((n-1)-g((e.clientY-r.top)/r.height));show()}
+ p.onpointermove=e=>{if(e.pointerType==='mouse')point(e)};p.onclick=point;
+ p.onkeydown=e=>{const d={ArrowUp:n,ArrowDown:-n,ArrowLeft:-1,ArrowRight:1}[e.key];if(!d)return;e.preventDefault();if((d===1&&sel%n===(n-1))||(d===-1&&sel%n===0))return;sel=Math.min(n*n-1,Math.max(0,sel+d));show()};
+ return {p,buf,out:art.querySelector('output')}
+});
+function render(){const lim=$('clip').checked?oldLimit:fullLimit;$('neg').textContent='−'+lim;$('pos').textContent='+'+lim;
+ const count=a.filter(v=>Math.abs(v)>lim).length;$('warning').textContent='估计超出色标　'+count+' / ' + a.length + ' 个点';$('warning').className=count?'risk':'';
+ plots.forEach(({buf},j)=>{const ctx=buf.getContext('2d');fields[j].forEach((v,i)=>{const t=Math.min(1,Math.abs(v)/lim),target=v<0?[36,97,146]:[184,76,41],x=i%n*30,y=((n-1)-Math.floor(i/n))*30;ctx.fillStyle=v===null?'#9eabb4':'rgb('+[245,248,250].map((w,k)=>Math.round(w+(target[k]-w)*t)).join(',')+')';ctx.fillRect(x,y,30,30);if(Math.abs(v)>lim){ctx.fillStyle='#ffffff99';ctx.fillRect(x+12,y+12,6,6)}});
+ if(D.path.length&&$('trail').checked){const f=(x,axis=D.x)=>15+(x-axis[0])*(n-1)*30/(axis.at(-1)-axis[0]);ctx.beginPath();D.path.forEach(([x,y])=>ctx.lineTo(f(x),(n*30)-f(y,D.y)));ctx.lineJoin='round';ctx.lineWidth=11;ctx.strokeStyle='#ffffff';ctx.stroke();ctx.lineWidth=6;ctx.strokeStyle='#123448';ctx.stroke();for(let [x,y] of [D.path[0],D.path.at(-1)]){ctx.beginPath();ctx.arc(f(x),(n*30)-f(y,D.y),10,0,7);ctx.fillStyle='white';ctx.fill();ctx.stroke()}}
+ });show()}
+function show(){const ix=sel%n,iy=Math.floor(sel/n),x=ix*30+15,y=((n-1)-iy)*30+15;
+ plots.forEach(({p,buf,out},k)=>{const ctx=p.getContext('2d');ctx.drawImage(buf,0,0);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo((n*30),y);ctx.moveTo(x,0);ctx.lineTo(x,(n*30));ctx.lineWidth=2;ctx.strokeStyle='#12344899';ctx.stroke();ctx.beginPath();ctx.arc(x,y,13,0,7);ctx.lineWidth=9;ctx.strokeStyle='white';ctx.stroke();ctx.lineWidth=5;ctx.strokeStyle='#123448';ctx.stroke();out.value=fields[k][sel]===null?'—':(fields[k][sel]>0?'+':'')+fields[k][sel].toFixed(3)});
+ $('coord').textContent='东向 '+rounded(D.x[ix])+' 米　北向 '+rounded(D.y[iy])+' 米';$('explain').textContent=c[sel]===null?'这里缺少可配对的数值。':c[sel]===0?'该点估计与参考一致。':'该点'+(c[sel]>0?'高估':'低估')+' '+Math.abs(c[sel]).toFixed(3)+' nT'+($('clip').checked?'。白点标出超出色标的格点。':'。')}
+$('peak').onclick=()=>{sel=idx;show()};$('trail').onchange=$('clip').onchange=render;render()
+}
+openRecord().catch(error=>{$('heading').textContent=error.message});</script></html>

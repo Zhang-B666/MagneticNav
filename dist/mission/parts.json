@@ -1,0 +1,167 @@
+{
+  "frames": {
+    "lab": {
+      "name": "通用航磁四旋翼",
+      "dims": [
+        0.36,
+        0.3,
+        0.12
+      ],
+      "span": 0.6,
+      "color": "#92bdbf",
+      "prop": "lab",
+      "battery": "实验电池组",
+      "type": "quad"
+    },
+    "m350": {
+      "name": "DJI Matrice 350 RTK",
+      "dims": [
+        0.81,
+        0.67,
+        0.43
+      ],
+      "span": 0.895,
+      "color": "#53616b",
+      "prop": "2110s",
+      "battery": "DJI TB65 × 2",
+      "kg": 6.47,
+      "limit": 9.2,
+      "type": "quad",
+      "url": "https://enterprise.dji.com/matrice-350-rtk/specs"
+    },
+    "m400": {
+      "name": "DJI Matrice 400",
+      "dims": [
+        0.98,
+        0.76,
+        0.48
+      ],
+      "span": 1.07,
+      "color": "#62696b",
+      "prop": "d25",
+      "battery": "DJI TB100",
+      "kg": 9.74,
+      "limit": 15.8,
+      "type": "quad",
+      "url": "https://enterprise.dji.com/matrice-400/specs"
+    },
+    "s500": {
+      "name": "Holybro S500 V2",
+      "dims": [
+        0.383,
+        0.385,
+        0.24
+      ],
+      "span": 0.48,
+      "color": "#285a7c",
+      "prop": "1045",
+      "battery": "自定义电池组",
+      "type": "quad",
+      "url": "https://holybro.com/products/s500-v2-kit"
+    },
+    "wing": {
+      "name": "通用固定翼载具",
+      "dims": [
+        0.7,
+        0.12,
+        0.16
+      ],
+      "span": 1.6,
+      "color": "#d1dee1",
+      "prop": "straight",
+      "battery": "实验电池组",
+      "type": "plane"
+    }
+  },
+  "props": {
+    "1045": {
+      "name": "Holybro 1045",
+      "size": 0.254,
+      "type": "quad",
+      "url": "https://holybro.com/products/s500-v2-kit"
+    },
+    "2112": {
+      "name": "DJI 2112 高原低噪桨",
+      "size": 0.5334,
+      "type": "quad",
+      "url": "https://enterprise.dji.com/matrice-350-rtk/specs"
+    },
+    "lab": {
+      "name": "实验双叶桨",
+      "size": 0.363,
+      "type": "quad"
+    },
+    "2110s": {
+      "name": "DJI 2110s",
+      "size": 0.5334,
+      "type": "quad",
+      "url": "https://enterprise.dji.com/matrice-350-rtk/specs"
+    },
+    "d25": {
+      "name": "DJI 25 英寸桨",
+      "size": 0.635,
+      "type": "quad",
+      "url": "https://enterprise.dji.com/matrice-400/specs"
+    },
+    "apc": {
+      "name": "APC 10×4.5MR(ST)",
+      "size": 0.254,
+      "type": "quad",
+      "url": "https://www.apcprop.com/product/10x4-5mrst/"
+    },
+    "triple": {
+      "name": "自定义三叶桨",
+      "size": 0.32,
+      "type": "quad"
+    },
+    "straight": {
+      "name": "通用平直翼",
+      "size": 1.6,
+      "type": "plane"
+    },
+    "dolphin": {
+      "name": "ATOMRC Dolphin 前掠翼参考",
+      "size": 0.845,
+      "type": "plane",
+      "url": "https://atomrc.com/collections/fpv-rc-plane-with-fpv-goggles/products/atomrc-dolphin-fly-wing"
+    },
+    "delta": {
+      "name": "自定义后掠翼",
+      "size": 1.4,
+      "type": "plane"
+    }
+  },
+  "instruments": {
+    "array": {
+      "name": "平台四探头阵列",
+      "rate": 10,
+      "layout": "array"
+    },
+    "scalar": {
+      "name": "通用单探头",
+      "rate": 10,
+      "layout": "single"
+    },
+    "magarrow": {
+      "name": "Geometrics MagArrow II",
+      "kg": 1.2,
+      "rate": 10,
+      "layout": "single",
+      "note": "厂商采样 1000 Hz，质量不含电池。平台仅模拟降采样观测。",
+      "url": "https://www.geometrics.com/product/magarrow/"
+    },
+    "gem": {
+      "name": "GEM GSMP-35U",
+      "kg": 0.89,
+      "rate": 20,
+      "layout": "single",
+      "note": "仅含探头和电子盒的参考质量。厂商列出 1、5、10、20 Hz。",
+      "url": "https://www.gemsys.ca/wp-content/themes/gemsystems/pdf/GEM_UAV_Solutions-GSMP_35U.pdf"
+    },
+    "custom": {
+      "name": "自定义磁力计",
+      "rate": 10,
+      "layout": "single"
+    }
+  }
+}
